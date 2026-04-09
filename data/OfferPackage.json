@@ -1,0 +1,603 @@
+[
+  {
+    "title": "Hot Deal: Bali Adventure",
+    "tourDescription": "Experience the ultimate getaway in Bali with luxurious resorts and exciting adventures. Perfect for couples and families.",
+    "price": 799,
+    "duration": "7 days",
+    "destination": "Bali, Indonesia",
+    "isHotDeal": false,
+    "region": "Asia",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730874684/GenzTravels/rsdlumhceq0wioi8dyjx.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "5-star hotel stay",
+      "Breakfast included",
+      "Guided tours",
+      "Airport transfers"
+    ],
+    "rating": 4.8,
+    "tourPlan": [
+      {
+        "day": "Day 1: Departure",
+        "description": "Depart for Bali.",
+        "inclusions": [
+          "5-star hotel stay",
+          "Breakfast included",
+          "Guided tours",
+          "Airport transfers"
+        ]
+      },
+      {
+        "day": "Day 2: Arrival & Check-In",
+        "description": "Arrive in Bali and check in to your luxurious resort.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      },
+      {
+        "day": "Day 3: Sightseeing & Adventure",
+        "description": "Enjoy guided tours and outdoor activities, including snorkeling and beach trips.",
+        "inclusions": [
+          "Guided tours"
+        ]
+      },
+      {
+        "day": "Day 4: Relaxation Day",
+        "description": "Enjoy a free day to explore Bali or relax by the beach.",
+        "inclusions": []
+      },
+      {
+        "day": "Day 5: Departure",
+        "description": "Check out and transfer to the airport for your flight home.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Discover Asia: Thailand and Vietnam",
+    "tourDescription": "Explore the vibrant cultures of Thailand and Vietnam with guided tours, exotic cuisine, and beautiful landscapes.",
+    "price": 1299,
+    "duration": "10 days",
+    "destination": "Thailand & Vietnam",
+    "isHotDeal": true,
+    "region": "Asia",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875071/GenzTravels/aiyetodxj95pvmwewhvh.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "4-star hotel accommodations",
+      "Breakfast and dinner",
+      "Cultural tours",
+      "Boat cruise"
+    ],
+    "rating": 4.7,
+    "tourPlan": [
+      {
+        "day": "Day 1: Arrival in Bangkok",
+        "description": "Arrive in Bangkok and transfer to the hotel.",
+        "inclusions": [
+          "Airport transfers",
+          "4-star hotel stay"
+        ]
+      },
+      {
+        "day": "Day 2: City Tours",
+        "description": "Explore Bangkok with guided tours of temples, markets, and cultural landmarks.",
+        "inclusions": [
+          "Guided city tours",
+          "Breakfast and dinner"
+        ]
+      },
+      {
+        "day": "Day 3: Vietnam Adventure",
+        "description": "Fly to Vietnam and explore Hanoi with guided tours.",
+        "inclusions": [
+          "Round-trip airfare to Vietnam",
+          "Hotel stay"
+        ]
+      },
+      {
+        "day": "Day 4: Halong Bay Cruise",
+        "description": "Experience the beauty of Halong Bay on a boat cruise.",
+        "inclusions": [
+          "Boat cruise",
+          "Cultural tours"
+        ]
+      },
+      {
+        "day": "Day 5: Departure",
+        "description": "Transfer to the airport for your flight home.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Asian Hotspot: Tokyo & Seoul",
+    "tourDescription": "Experience the best of Asia's modern cities, from Tokyo's tech wonderland to Seoul's historical palaces and bustling markets.",
+    "price": 999,
+    "duration": "9 days",
+    "destination": "Tokyo, Japan & Seoul, South Korea",
+    "isHotDeal": true,
+    "region": "Asia",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875107/GenzTravels/j1gqn27eakofrvtgiazf.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "4-star hotel stay",
+      "City tours",
+      "Bullet train experience",
+      "Entrance to theme parks"
+    ],
+    "rating": 4.5,
+    "tourPlan": [
+      {
+        "day": "Day 1: Arrival in Tokyo",
+        "description": "Arrive and check in to your hotel in Tokyo.",
+        "inclusions": [
+          "4-star hotel stay"
+        ]
+      },
+      {
+        "day": "Day 2-3: Tokyo Sightseeing",
+        "description": "Visit famous landmarks in Tokyo including the Tokyo Tower and Shibuya.",
+        "inclusions": [
+          "City tours",
+          "Breakfast"
+        ]
+      },
+      {
+        "day": "Day 4: Bullet Train to Seoul",
+        "description": "Experience a high-speed train ride to Seoul.",
+        "inclusions": [
+          "Bullet train experience"
+        ]
+      },
+      {
+        "day": "Day 5-7: Seoul City Tour",
+        "description": "Explore Seoul with tours of palaces, markets, and museums.",
+        "inclusions": [
+          "Guided tours",
+          "Theme park entry"
+        ]
+      },
+      {
+        "day": "Day 8-9: Free Time & Departure",
+        "description": "Free time in Seoul before your departure.",
+        "inclusions": []
+      }
+    ]
+  },
+  {
+    "title": "Luxury Maldives Getaway",
+    "tourDescription": "Escape to the Maldives with pristine beaches, crystal-clear waters, and luxurious villas offering a once-in-a-lifetime experience.",
+    "price": 1799,
+    "duration": "7 days",
+    "destination": "Maldives",
+    "isHotDeal": true,
+    "region": "",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875190/GenzTravels/eyjzjzokhgjz6pf4jaxt.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "Luxury beachfront villa",
+      "All-inclusive meals",
+      "Snorkeling tours",
+      "Private beach access"
+    ],
+    "rating": 4.9,
+    "tourPlan": [
+      {
+        "day": "Day 1: Arrival in Maldives",
+        "description": "Arrive and transfer to your beachfront villa.",
+        "inclusions": [
+          "Luxury villa stay",
+          "All-inclusive meals"
+        ]
+      },
+      {
+        "day": "Day 2-3: Relax & Explore",
+        "description": "Free time to relax on the beach or explore the island.",
+        "inclusions": [
+          "Private beach access"
+        ]
+      },
+      {
+        "day": "Day 4-5: Snorkeling & Water Sports",
+        "description": "Enjoy snorkeling and other water sports.",
+        "inclusions": [
+          "Snorkeling tour"
+        ]
+      },
+      {
+        "day": "Day 6: Spa & Relaxation",
+        "description": "Indulge in spa treatments and a day of relaxation.",
+        "inclusions": []
+      },
+      {
+        "day": "Day 7: Departure",
+        "description": "Check out and transfer to the airport.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "European Escapade",
+    "tourDescription": "Enjoy a premium European tour visiting iconic destinations like Paris, Rome, and Barcelona with top-tier hospitality.",
+    "price": 1999,
+    "duration": "12 days",
+    "destination": "Paris, Rome, Barcelona",
+    "isHotDeal": true,
+    "region": "Europe",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875369/GenzTravels/celhckehspiucst2nh4k.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "Luxury accommodations",
+      "Daily breakfast",
+      "City tours",
+      "Entrance fees to major attractions"
+    ],
+    "rating": 4.9,
+    "tourPlan": [
+      {
+        "day": "Day 1: Departure",
+        "description": "Depart for Europe.",
+        "inclusions": [
+          "Round-trip airfare"
+        ]
+      },
+      {
+        "day": "Day 2-5: Paris",
+        "description": "Visit major attractions in Paris including the Eiffel Tower and the Louvre.",
+        "inclusions": [
+          "Luxury accommodations",
+          "City tours",
+          "Entrance fees"
+        ]
+      },
+      {
+        "day": "Day 6-8: Rome",
+        "description": "Explore Rome with guided tours of the Colosseum and Vatican.",
+        "inclusions": [
+          "Guided tours",
+          "Breakfast"
+        ]
+      },
+      {
+        "day": "Day 9-11: Barcelona",
+        "description": "Enjoy a city tour of Barcelona, including La Sagrada Familia and Park Güell.",
+        "inclusions": [
+          "City tours"
+        ]
+      },
+      {
+        "day": "Day 12: Departure",
+        "description": "Fly back home.",
+        "inclusions": []
+      }
+    ]
+  },
+  {
+    "title": "Mediterranean Cruise",
+    "tourDescription": "Cruise through the Mediterranean visiting Greece, Italy, and Turkey with all-inclusive amenities aboard a luxury ship.",
+    "price": 2499,
+    "duration": "14 days",
+    "destination": "Greece, Italy, Turkey",
+    "isHotDeal": true,
+    "region": "Europe",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875249/GenzTravels/pxfxcm7kfuktowgetdoj.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "All-inclusive cruise",
+      "Onboard meals",
+      "Shore excursions",
+      "Entertainment on board"
+    ],
+    "rating": 5,
+    "tourPlan": [
+      {
+        "day": "Day 1: Departure",
+        "description": "Board the cruise ship in Greece.",
+        "inclusions": [
+          "Round-trip airfare",
+          "All-inclusive cruise"
+        ]
+      },
+      {
+        "day": "Day 2-5: Greece",
+        "description": "Explore Greek islands including Santorini and Mykonos.",
+        "inclusions": [
+          "Shore excursions",
+          "Onboard entertainment"
+        ]
+      },
+      {
+        "day": "Day 6-9: Italy",
+        "description": "Visit major Italian cities like Rome and Venice.",
+        "inclusions": [
+          "Shore excursions",
+          "City tours"
+        ]
+      },
+      {
+        "day": "Day 10-14: Turkey",
+        "description": "Experience Turkey with visits to Istanbul and Ephesus.",
+        "inclusions": [
+          "Guided tours",
+          "Shopping"
+        ]
+      },
+      {
+        "day": "Day 14: Return",
+        "description": "Return to your departure city and disembark.",
+        "inclusions": []
+      }
+    ]
+  },
+  {
+    "title": "Romantic Paris Getaway",
+    "tourDescription": "Experience the City of Love with a romantic getaway in Paris, featuring luxury accommodations and tours of iconic sites like the Eiffel Tower.",
+    "price": 1499,
+    "duration": "5 days",
+    "destination": "Paris, France",
+    "isHotDeal": false,
+    "region": "Europe",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875425/GenzTravels/hljb8iwjwyq8zblpoyzp.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "Luxury hotel",
+      "Eiffel Tower visit",
+      "Seine River cruise",
+      "Gourmet dinner"
+    ],
+    "rating": 4.8,
+    "tourPlan": [
+      {
+        "day": "Day 1: Arrival in Paris",
+        "description": "Arrive and transfer to your luxury hotel.",
+        "inclusions": [
+          "Luxury hotel stay"
+        ]
+      },
+      {
+        "day": "Day 2: Eiffel Tower & City Tour",
+        "description": "Enjoy a romantic city tour including the Eiffel Tower.",
+        "inclusions": [
+          "City tour",
+          "Eiffel Tower visit"
+        ]
+      },
+      {
+        "day": "Day 3: Seine River Cruise",
+        "description": "Take a scenic cruise along the Seine River.",
+        "inclusions": [
+          "Seine River cruise",
+          "Gourmet dinner"
+        ]
+      },
+      {
+        "day": "Day 4: Free Day",
+        "description": "Explore Paris on your own or relax at your hotel.",
+        "inclusions": []
+      },
+      {
+        "day": "Day 5: Departure",
+        "description": "Check out and transfer to the airport.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Istanbul and Cappadocia Adventure",
+    "tourDescription": "Discover the best of Turkey, from the bustling streets of Istanbul to the magical landscapes of Cappadocia.",
+    "price": 1799,
+    "duration": "9 days",
+    "destination": "Istanbul & Cappadocia, Turkey",
+    "isHotDeal": true,
+    "region": "Europe",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875130/GenzTravels/qsz9djmmkue2rqimybvb.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "Luxury hotels",
+      "Hot air balloon tour",
+      "Guided city tours",
+      "Cappadocia cave hotel stay"
+    ],
+    "rating": 4.9,
+    "tourPlan": [
+      {
+        "day": "Day 1: Arrival in Istanbul",
+        "description": "Arrive and check in to your hotel.",
+        "inclusions": [
+          "Luxury hotel stay"
+        ]
+      },
+      {
+        "day": "Day 2-3: Istanbul City Tour",
+        "description": "Explore Istanbul with a guided tour of the city’s historical landmarks.",
+        "inclusions": [
+          "Guided city tour"
+        ]
+      },
+      {
+        "day": "Day 4-6: Cappadocia",
+        "description": "Fly to Cappadocia for a hot air balloon tour and stay in a cave hotel.",
+        "inclusions": [
+          "Hot air balloon tour",
+          "Cave hotel stay"
+        ]
+      },
+      {
+        "day": "Day 7: Departure",
+        "description": "Fly back to Istanbul and transfer to the airport for your departure.",
+        "inclusions": []
+      }
+    ]
+  },
+  {
+    "title": "Middle East Luxury Tour",
+    "tourDescription": "Discover the beauty of Dubai and Abu Dhabi with a luxury package including desert safaris, 5-star hotels, and modern attractions.",
+    "price": 1599,
+    "duration": "8 days",
+    "destination": "Dubai, UAE",
+    "isHotDeal": false,
+    "region": "Middle East",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875275/GenzTravels/vbcfvcphylrpphfkwqzs.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "5-star hotel stay",
+      "Desert safari",
+      "Dinner cruise",
+      "Shopping tour"
+    ],
+    "rating": 4.6,
+    "tourPlan": [
+      {
+        "day": "Day 1: Arrival in Dubai",
+        "description": "Arrive and check in to your 5-star hotel.",
+        "inclusions": [
+          "5-star hotel stay"
+        ]
+      },
+      {
+        "day": "Day 2-4: City Tours & Desert Safari",
+        "description": "Enjoy guided city tours and a desert safari.",
+        "inclusions": [
+          "Desert safari",
+          "Dinner cruise",
+          "Shopping tour"
+        ]
+      },
+      {
+        "day": "Day 5-6: Abu Dhabi Excursion",
+        "description": "Take a day trip to Abu Dhabi for sightseeing.",
+        "inclusions": [
+          "Guided city tour"
+        ]
+      },
+      {
+        "day": "Day 7: Relax & Shopping",
+        "description": "Free day for shopping or exploring Dubai at your leisure.",
+        "inclusions": []
+      },
+      {
+        "day": "Day 8: Departure",
+        "description": "Transfer to the airport for your flight home.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Explore Egypt: Pyramids and Nile Cruise",
+    "tourDescription": "Explore the wonders of ancient Egypt with guided tours of the pyramids, a luxury Nile cruise, and exclusive access to historic sites.",
+    "price": 1999,
+    "duration": "10 days",
+    "destination": "Cairo & Nile River, Egypt",
+    "isHotDeal": false,
+    "region": "Middle East",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875306/GenzTravels/v65jomvqnypvogvzsj8j.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "Luxury hotel stay",
+      "Nile river cruise",
+      "Pyramid tours",
+      "Historical site access"
+    ],
+    "rating": 4.8,
+    "tourPlan": [
+      {
+        "day": "Day 1: Arrival in Cairo",
+        "description": "Arrive and transfer to your hotel.",
+        "inclusions": [
+          "Luxury hotel stay"
+        ]
+      },
+      {
+        "day": "Day 2-3: Pyramids & Museums",
+        "description": "Guided tours of the pyramids and Egyptian Museum.",
+        "inclusions": [
+          "Pyramid tours",
+          "Museum entry"
+        ]
+      },
+      {
+        "day": "Day 4-6: Nile River Cruise",
+        "description": "Enjoy a luxury cruise along the Nile with stops at key historical sites.",
+        "inclusions": [
+          "Nile river cruise",
+          "Shore excursions"
+        ]
+      },
+      {
+        "day": "Day 7: Departure",
+        "description": "Transfer to the airport for your departure.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Petra & Wadi Rum Adventure",
+    "tourDescription": "Journey through Jordan's ancient wonders, including the stunning city of Petra and the desert landscapes of Wadi Rum.",
+    "price": 1399,
+    "duration": "7 days",
+    "destination": "Petra & Wadi Rum, Jordan",
+    "isHotDeal": false,
+    "region": "Middle East",
+    "image": "https://res.cloudinary.com/dwly7zv4b/image/upload/v1730875514/GenzTravels/hc8tvl26zjqkfjyfbino.jpg",
+    "inclusions": [
+      "Round-trip airfare",
+      "Luxury camp stay",
+      "Jeep desert safari",
+      "Guided tours of Petra",
+      "Star-gazing experience"
+    ],
+    "rating": 4.7,
+    "tourPlan": [
+      {
+        "day": "Day 1: Departure",
+        "description": "Flight from home city to Bali.",
+        "inclusions": [
+          "Round-trip airfare"
+        ]
+      },
+      {
+        "day": "Day 2: Arrival & Check-In",
+        "description": "Arrive in Bali and check in to a 5-star hotel.",
+        "inclusions": [
+          "5-star hotel stay",
+          "Airport transfers"
+        ]
+      },
+      {
+        "day": "Day 3: Adventure Tours",
+        "description": "Enjoy guided tours of Bali’s top attractions.",
+        "inclusions": [
+          "Guided tours",
+          "Breakfast included"
+        ]
+      },
+      {
+        "day": "Day 4-6: Leisure & Exploration",
+        "description": "Free time to explore Bali on your own or relax at the resort.",
+        "inclusions": [
+          "Breakfast included"
+        ]
+      },
+      {
+        "day": "Day 7: Departure",
+        "description": "Return to the airport for your flight home.",
+        "inclusions": [
+          "Airport transfers"
+        ]
+      }
+    ]
+  }
+]

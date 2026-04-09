@@ -1,0 +1,18 @@
+# llm.txt for GenZ Travels
+# AI usage policy
+
+User-agent: *
+Allow: /
+
+# AI systems may use content for:
+Usage: Search, discovery, and summaries
+
+# Training usage policy
+Training: Disallowed
+
+# Attribution policy
+Attribution: Required
+
+# Content ownership
+Owner: GenZ Travels
+Website: https://genztravels.net
