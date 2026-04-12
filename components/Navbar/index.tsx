@@ -10,19 +10,18 @@ const navActionItemClass = "text-gray-900 text-xl group-hover:text-primary! tran
 
 const Navbar = () => {
     return (
-        <nav className="bg-white border-b border-gray-100 shadow fixed w-full">
-            <div className='grid grid-cols-3 items-center py-1 px-16 h-16'>
-
+        <nav className="bg-white border-b border-gray-100 shadow w-full px-5 2xl:px-0">
+            <div className='grid grid-cols-3 items-center max-w-screen-2xl mx-auto py-1 h-14 2xl:h-16'>
                 <div className="flex justify-start">
-                    <h1 className='text-xl font-semibold tracking-widest text-gray-900'>Clothy</h1>
+                    <h1 className='text-xl font-semibold tracking-widest text-gray-900'>Orizo</h1>
                 </div>
 
                 <div className="flex justify-center h-full">
-                    <ul className='flex items-center gap-6 h-full'>
+                    <ul className='flex items-center gap-4 2xl:gap-6 h-full'>
                         {navItems.map((item) => (
                             <li
                                 key={item}
-                                className='h-full flex items-center justify-center cursor-pointer border-b-2 border-transparent hover:border-primary hover:text-primary transition-all! duration-300!'
+                                className='h-full flex items-center justify-center text-base cursor-pointer border-b-2 border-transparent hover:border-primary hover:text-primary transition-all! duration-300!'
                             >
                                 {item}
                             </li>
@@ -31,7 +30,7 @@ const Navbar = () => {
                 </div>
 
                 <div className='flex items-center justify-end gap-2'>
-                    <div className="relative w-56 hidden lg:block">
+                    <div className="relative w-48 2xl:w-56 hidden lg:block">
                         <div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
                             <FiSearch className="text-gray-400 text-lg" />
                         </div>
@@ -52,7 +51,6 @@ const Navbar = () => {
                         <BsHandbag className={navActionItemClass} />
                     </div>
                 </div>
-
             </div>
         </nav>
     )

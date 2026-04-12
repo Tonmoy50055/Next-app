@@ -1,6 +1,6 @@
 import React from 'react'
 import Sidebar from './sidebar/sidebar'
-import { Murecho, Satisfy } from 'next/font/google'
+import { Murecho, Satisfy, Playfair_Display } from 'next/font/google'
 import { RTKProviders } from '@/providers/rtk_providers'
 import ThemeProvider from '@/context/Theme'
 import Navbar from './Navbar/page'

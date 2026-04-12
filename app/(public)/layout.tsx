@@ -2,7 +2,7 @@ import AppFooter from '@/components/Footer'
 import ThemeProvider from '@/context/Theme'
 import { RTKProviders } from '@/providers/rtk_providers'
 import type { Metadata } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
+import { Playfair_Display, Inter, Satisfy } from 'next/font/google'
 import './globals.css'
 import { Suspense } from 'react'
 import GTMPageView from '@/lib/google-tag-manager/GTMPageViews'
@@ -19,6 +19,13 @@ export const playfairDisplay = Playfair_Display({
 export const inter = Inter({
   variable: '--font-inter',
   subsets: ['latin'],
+  display: 'swap',
+})
+
+export const satisfyCursive = Satisfy({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-satisfy-cursive',
   display: 'swap',
 })
 
@@ -45,7 +52,7 @@ export default function RootLayout({
         />
       </head> */}
       <body
-        className={`${playfairDisplay.variable} ${inter.variable} bg-background text-black antialiased`}
+        className={`${playfairDisplay.variable} ${inter.variable} ${satisfyCursive.variable} bg-background text-black antialiased`}
       >
         {/* <noscript>
           <iframe
@@ -68,7 +75,7 @@ export default function RootLayout({
             {/* <Suspense fallback={null}>
               <GTMPageView />
             </Suspense> */}
-            <div className='mt-16'>{children}</div>
+            <div>{children}</div>
             {/* <AppFooter /> */}
           </ThemeProvider>
         </RTKProviders>
