@@ -188,3 +188,23 @@ html {
 .ant-collapse-item:last-child {
   border-bottom: none !important;
 }
+
+
+/* Collapsed menu center fix */
+.collapsed-menu .ant-menu-item,
+.collapsed-menu .ant-menu-submenu-title {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding-inline: 0 !important;
+}
+
+/* Remove extra icon margin */
+.collapsed-menu .ant-menu-item .ant-menu-item-icon,
+.collapsed-menu .ant-menu-submenu-title .ant-menu-item-icon {
+  margin-inline-end: -37px !important;
+}
+
+.collapsed-menu .ant-menu-submenu-arrow {
+  display: none;
+}

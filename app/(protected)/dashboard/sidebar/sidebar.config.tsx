@@ -9,6 +9,8 @@ import {
 import { Zap, ShieldAlert, Briefcase, User } from 'lucide-react'
 import { RoleSidebarConfig } from './sidebar.types'
 import { AiOutlineEdit, AiOutlinePlus } from 'react-icons/ai'
+import { GiClothes } from "react-icons/gi"
+import { MdOutlineInventory2 } from 'react-icons/md'
 
 export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
   ADMIN: {
@@ -17,39 +19,29 @@ export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
       background: '#4A2C2A',
       selectedBg: 'rgba(79,70,229,0.18)',
       hoverBg: 'rgba(255,255,255,0.06)',
-      border: 'rgba(79,70,229,0.25)',
+      border: '#ffffff',
       footerBg: 'rgba(255,255,255,0.04)',
     },
     branding: {
-      label: 'ADMIN PANEL',
-      logo: <ShieldAlert size={22} className='text-indigo-400' />,
+      label: 'Admin Panel',
+      logo: <GiClothes size={30} className='text-gray-300' />,
     },
     menu: [
       {
-        key: 'Tour Packages',
-        label: 'Tour Packages',
+        key: 'products',
+        label: 'Products',
+        icon: <MdOutlineInventory2 className="text-lg! opacity-80" />,
         children: [
           {
-            key: 'add-package',
-            label: 'Add Packages',
+            key: 'add-product',
+            label: 'Add Products',
             icon: <AiOutlinePlus />,
           },
           {
-            key: 'edit-package',
-            label: 'Edit Packages',
+            key: 'edit-product',
+            label: 'Edit Products',
             icon: <AiOutlineEdit />,
           },
-        ],
-      },
-      {
-        key: 'Add Country',
-        label: 'Country',
-        children: [
-          {
-            key: 'add-country',
-            label: 'Add Country',
-            icon: <AiOutlinePlus />,
-          }
         ],
       },
       // { type: 'divider' },

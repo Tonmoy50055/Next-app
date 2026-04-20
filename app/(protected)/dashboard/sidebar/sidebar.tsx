@@ -12,6 +12,7 @@ import { SIDEBAR_ROUTES } from './sidebar-paths'
 import { useRouter, usePathname } from 'next/navigation'
 import { useAuthStore, UserRole } from '@/zustand/useAuthStore'
 
+
 const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
   const router = useRouter()
   const pathname = usePathname()
@@ -62,12 +63,11 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
         />
       )}
 
-      {/* SIDEBAR */}
       <aside
         className={`
-          fixed top-0 left-0 h-full z-70
+           h-full z-70
           flex flex-col
-          transition-all duration-300 ease-in-out
+          transition-all! duration-300! ease-in-out!
           ${collapsed ? '-translate-x-full md:translate-x-0 md:w-20' : 'translate-x-0 w-70 md:w-64'}
         `}
         style={{
@@ -75,12 +75,12 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
           borderRight: `1px solid ${config.theme.border}`,
         }}
       >
-        {/* HEADER */}
-        <div className="flex items-center justify-between h-16 px-4 border-b border-white/10">
+
+        <div className="flex items-center justify-between h-16 px-4 border-b border-white/10 mt-16">
           {!collapsed && (
             <div className="flex items-center gap-2">
               {config.branding.logo}
-              <span className="text-sm font-bold text-white tracking-wide">
+              <span className="text-sm font-bold text-gray-300 text-nowrap tracking-wide">
                 {config.branding.label}
               </span>
             </div>
@@ -88,18 +88,19 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
 
           <Button
             type="text"
-            icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+            icon={collapsed ? <MenuUnfoldOutlined className='text-lg!' /> : <MenuFoldOutlined className='text-lg!' />}
             onClick={() => setCollapsed(!collapsed)}
             className="text-white hover:text-white"
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto px-2 py-4">
+        <div className="flex-1 overflow-hidden px-2 py-4">
           <Menu
             mode="inline"
             inlineCollapsed={collapsed}
             items={config.menu}
-            className="bg-transparent border-0 text-white"
+            className={`bg-transparent border-0 text-white  font-medium ${collapsed ? 'collapsed-menu' : ''
+              }`}
             selectedKeys={[
               Object.keys(SIDEBAR_ROUTES).find((key) =>
                 pathname.includes(SIDEBAR_ROUTES[key])
@@ -111,9 +112,8 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
 
         <div className="p-4 border-t border-white/10">
           <div
-            className={`flex items-center ${
-              collapsed ? 'justify-center' : 'gap-3'
-            }`}
+            className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'
+              }`}
           >
             <Avatar size={collapsed ? 36 : 40} icon={<UserOutlined />} />
 

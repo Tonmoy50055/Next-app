@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             enableSystem
             disableTransitionOnChange
           >
-            <div className='w-full min-h-screen bg-gray-100'>
+            <div className='w-full min-h-screen bg-background'>
               <Navbar />
               <div className='flex w-full h-screen overflow-hidden'>
                 <Sidebar role='ADMIN' />
