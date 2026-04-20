@@ -14,6 +14,7 @@ const ForgotPassword = () => {
   const [form] = Form.useForm<ForgotPasswordFormValues>()
   const [forgotPassword, { isLoading }] = useForgotPasswordMutation()
   const navigate = useRouter()
+
   const onFinish = async (values: ForgotPasswordFormValues) => {
     try {
       const res = await forgotPassword(values).unwrap()
@@ -39,14 +40,14 @@ const ForgotPassword = () => {
   }
 
   return (
-    <div className='md:min-h-[60vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-blue-50'>
+    <div className='md:min-h-[60vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8'>
       <div className='max-w-md w-full bg-white p-10 rounded-xl shadow-xl'>
         <div className='flex flex-col items-center mb-7'>
           <div className='space-y-2 text-center'>
-            <p className='text-3xl xs:text-4xl font-semibold tracking-wide text-gray-800'>
+            <h1 className='text-3xl font-semibold tracking-wide text-gray-800'>
               Forgot Password?
-            </p>
-            <p className='text-xs tracking-tight text-gray-600'>
+            </h1>
+            <p className='text-xs text-gray-500'>
               We will send you a temporary password to reset your password
             </p>
           </div>
@@ -71,8 +72,7 @@ const ForgotPassword = () => {
               prefix={<CiMail className='site-form-item-icon' />}
               placeholder='Email'
               size='large'
-              className='rounded-lg'
-              variant='filled'
+              className='rounded-lg py-2! bg-white! px-2! border! border-gray-300! hover:border-blue-400!'
             />
           </Form.Item>
 
@@ -80,7 +80,7 @@ const ForgotPassword = () => {
             <Button
               type='primary'
               htmlType='submit'
-              className='mt-3 w-full bg-prime hover:bg-blue-600'
+              className='mt-3 w-full bg-primary! font-medium!'
               size='large'
               loading={isLoading}
               disabled={isLoading}

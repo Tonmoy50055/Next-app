@@ -1,6 +1,6 @@
 import React from 'react'
 import Sidebar from './sidebar/sidebar'
-import { Murecho, Satisfy, Playfair_Display } from 'next/font/google'
+import { Murecho, Satisfy } from 'next/font/google'
 import { RTKProviders } from '@/providers/rtk_providers'
 import ThemeProvider from '@/context/Theme'
 import Navbar from './Navbar/page'
@@ -35,9 +35,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className='flex w-full h-screen overflow-hidden'>
                 <Sidebar role='ADMIN' />
                 <div className='flex-1 mt-16 px-10 pt-10 pb-24 overflow-y-auto'>
-                  <AdminProtectedRoute>
+                  {/* <AdminProtectedRoute> */}
                     {children}
-                  </AdminProtectedRoute>
+                  {/* </AdminProtectedRoute> */}
                 </div>
               </div>
             </div>

@@ -21,6 +21,7 @@ const Register: React.FC = () => {
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [register] = useRegisterMutation()
   const Navigate = useRouter()
+
   const onFinish = async (values: SignupFormValues) => {
     try {
       const res = await register(values).unwrap()
@@ -45,15 +46,15 @@ const Register: React.FC = () => {
   }
 
   return (
-    <div className='md:min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-blue-50'>
+    <div className='md:min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8'>
       <div className='max-w-md w-full bg-white p-10 rounded-xl shadow-xl'>
         <div className='flex flex-col items-center mb-7'>
           <div className='space-y-2 text-center'>
-            <p className='text-3xl sm:text-4xl font-semibold tracking-wide text-gray-800'>
+            <h1 className='text-3xl font-semibold tracking-wide text-gray-800'>
               Create an Account
-            </p>
-            <p className='text-xs xs:text-sm tracking-tight text-gray-600'>
-              Sign up to explore unforgettable destinations
+            </h1>
+            <p className='text-xs xs:text-sm  text-gray-500'>
+              Continue your shopping journey
             </p>
           </div>
         </div>
@@ -89,6 +90,7 @@ const Register: React.FC = () => {
               placeholder='Username'
               variant='filled'
               size='large'
+              className='rounded-lg py-2! bg-white! px-2! border! border-gray-300! hover:border-blue-400!'
             />
           </Form.Item>
 
@@ -105,6 +107,7 @@ const Register: React.FC = () => {
               placeholder='Email'
               variant='filled'
               size='large'
+              className='rounded-lg py-2! bg-white! px-2! border! border-gray-300! hover:border-blue-400!'
             />
           </Form.Item>
           <Form.Item
@@ -117,6 +120,7 @@ const Register: React.FC = () => {
                 message: 'Please enter a valid number (Ex: +880-01XXXXXXXXX)',
               },
             ]}
+            
           >
             <Input
               addonBefore={
@@ -127,9 +131,8 @@ const Register: React.FC = () => {
               }
               placeholder='01XXXXXXXXXX'
               maxLength={11}
-              variant='filled'
               size='large'
-              className='custom-phone-input'
+              className='rounded-lg bg-white! hover:border-blue-400!'
             />
           </Form.Item>
 
@@ -151,6 +154,7 @@ const Register: React.FC = () => {
               }}
               variant='filled'
               size='large'
+              className='rounded-lg py-2! bg-white! px-2! border! border-gray-300! hover:border-blue-400!'
             />
           </Form.Item>
 
@@ -158,12 +162,13 @@ const Register: React.FC = () => {
             <Button
               type='primary'
               htmlType='submit'
-              className='mt-3 w-full bg-prime hover:bg-blue-600'
+              className='mt-3 w-full bg-primary!'
               size='large'
             >
               Sign up
             </Button>
           </Form.Item>
+
           <div className='text-center'>
             <span className='text-gray-600'>Already have an account?</span>
             <Link

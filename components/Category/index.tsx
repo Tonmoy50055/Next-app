@@ -4,7 +4,7 @@ import Image from "next/image"
 
 const Category = () => {
     return (
-        <section className="w-full my-16 px-4">
+        <section className="w-full my-8 px-4">
             <div className="max-w-screen-2xl mx-auto bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
                 <div className="mb-8">
                     <span className="text-2xl font-medium">Discover </span> {"   "}

@@ -2,8 +2,9 @@
 
 import { EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons'
 import { Input } from 'antd'
-import { CiLock } from 'react-icons/ci'
 import { useState } from 'react'
+import { FiLock } from "react-icons/fi"
+
 
 type PasswordInputProps = {
   value?: string
@@ -22,7 +23,7 @@ const PasswordInputClientField: React.FC<PasswordInputProps> = ({
 
   return (
     <Input.Password
-      prefix={<CiLock className='site-form-item-icon' />}
+      prefix={<FiLock className='text-gray-400' />}
       placeholder={placeholder}
       size={size}
       value={value}
@@ -34,7 +35,7 @@ const PasswordInputClientField: React.FC<PasswordInputProps> = ({
         visible: passwordVisible,
         onVisibleChange: setPasswordVisible,
       }}
-      className='rounded-lg'
+      className='rounded-lg py-2! bg-white! px-2!'
     />
   )
 }

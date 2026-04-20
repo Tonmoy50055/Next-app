@@ -1,12 +1,11 @@
-import AppFooter from '@/components/Footer'
 import ThemeProvider from '@/context/Theme'
 import { RTKProviders } from '@/providers/rtk_providers'
-import type { Metadata } from 'next'
+// import type { Metadata } from 'next'
 import { Playfair_Display, Inter, Satisfy } from 'next/font/google'
 import './globals.css'
 import { Suspense } from 'react'
-import GTMPageView from '@/lib/google-tag-manager/GTMPageViews'
-import { LayoutMetadata } from '@/lib/metadata/layout'
+// import GTMPageView from '@/lib/google-tag-manager/GTMPageViews'
+// import { LayoutMetadata } from '@/lib/metadata/layout'
 import Topbar from '@/components/TopBar'
 import Navbar from '@/components/Navbar'
 
@@ -29,7 +28,7 @@ export const satisfyCursive = Satisfy({
   display: 'swap',
 })
 
-export const metadata: Metadata = LayoutMetadata
+// export const metadata: Metadata = LayoutMetadata
 
 export default function RootLayout({
   children,
