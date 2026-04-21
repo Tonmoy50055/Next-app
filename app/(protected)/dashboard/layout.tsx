@@ -21,7 +21,7 @@ const satisfyCursive = Satisfy({
 export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='en' suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${murechoSans.variable} ${satisfyCursive.variable} min-h-screen text-black antialiased`}>
         <RTKProviders>
           <ThemeProvider
@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             enableSystem
             disableTransitionOnChange
           >
-            <div className='w-full min-h-screen bg-background'>
+            <div className='w-full min-h-screen bg-gray-100'>
               <Navbar />
               <div className='flex w-full h-screen overflow-hidden'>
                 <Sidebar role='ADMIN' />

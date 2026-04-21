@@ -48,11 +48,11 @@ const FormInput = ({
             {...(label
               ? {
                 label: required ? (
-                  <span className='text-gray-600 font-medium'>
+                  <span className='text-gray-500 font-medium'>
                     {label} <span className='text-red-500'>*</span>
                   </span>
                 ) : (
-                  <span className='text-gray-600 font-medium'>{label}</span>
+                  <span className='text-gray-500 font-medium'>{label}</span>
                 ),
               }
               : {})}

@@ -16,7 +16,7 @@ export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
   ADMIN: {
     theme: {
       primary: '#ffffff',
-      background: '#4A2C2A',
+      background: '#155E75',
       selectedBg: 'rgba(79,70,229,0.18)',
       hoverBg: 'rgba(255,255,255,0.06)',
       border: '#ffffff',
