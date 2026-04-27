@@ -30,11 +30,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             enableSystem
             disableTransitionOnChange
           >
-            <div className='w-full min-h-screen bg-gray-100'>
+            <div className='w-full min-h-screen'>
               <Navbar />
               <div className='flex w-full h-screen overflow-hidden'>
                 <Sidebar role='ADMIN' />
-                <div className='flex-1 mt-16 px-10 pt-10 pb-24 overflow-y-auto'>
+                <div className='flex-1 p-5 mt-16 overflow-y-auto'>
                   {/* <AdminProtectedRoute> */}
                     {children}
                   {/* </AdminProtectedRoute> */}

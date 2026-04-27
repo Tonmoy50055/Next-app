@@ -1,7 +1,8 @@
 // sidebar.routes.ts
 export const SIDEBAR_ROUTES: Record<string, string> = {
   // admin
-  dashboard: '/admin',
+  dashboard: '/admin/products',
+  products: '/admin/products',
   users: '/admin/users',
   reports: '/admin/reports',
   leads: '/admin/reports/leads',

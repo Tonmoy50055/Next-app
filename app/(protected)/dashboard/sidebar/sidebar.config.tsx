@@ -16,7 +16,7 @@ export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
   ADMIN: {
     theme: {
       primary: '#ffffff',
-      background: '#155E75',
+      background: '#E75480',
       selectedBg: 'rgba(79,70,229,0.18)',
       hoverBg: 'rgba(255,255,255,0.06)',
       border: '#ffffff',
@@ -31,18 +31,6 @@ export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
         key: 'products',
         label: 'Products',
         icon: <MdOutlineInventory2 className="text-lg! opacity-80" />,
-        children: [
-          {
-            key: 'add-product',
-            label: 'Add Products',
-            icon: <AiOutlinePlus />,
-          },
-          {
-            key: 'edit-product',
-            label: 'Edit Products',
-            icon: <AiOutlineEdit />,
-          },
-        ],
       },
       // { type: 'divider' },
       // { key: 'settings', icon: <SettingOutlined />, label: 'Settings' },

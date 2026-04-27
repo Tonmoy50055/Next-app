@@ -23,7 +23,7 @@ const footerData = {
   },
   contact: {
     title: 'Contact',
-    info: ['info.genztravels@gmail.com', '+8801898-777394'],
+    info: ['info.orizo@gmail.com', '+8801898-777394'],
     socialMedia: [
       { icon: facebook, link: 'https://www.facebook.com/genztravelsbd' },
       { icon: instragram, link: 'https://www.instagram.com/genztravels_' },
@@ -59,14 +59,14 @@ const footerData = {
   },
   copyright: {
     logo: 'https://utech-innovation-01.s3.ap-southeast-1.amazonaws.com/genztravels/logo/GenzTravels-white.png',
-    text: `© ${new Date().getFullYear()} GenZ Travels. All rights reserved.`,
+    text: `© ${new Date().getFullYear()} Orizo. All rights reserved.`,
   },
 }
 
 const AppFooter = () => {
   return (
-    <footer className='bg-secondary! topPadding text-white px-4 pb-5 lg:px-0 '>
-      <div className='container max-w-screen-xl mx-auto'>
+    <footer className='bg-[#EEE1DA] topPadding text-[#4A2C2A] px-4 pb-5 2xl:px-0'>
+      <div className='container max-w-7xl mx-auto'>
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5'>
           {/* Explore */}
           <div>
@@ -78,7 +78,7 @@ const AppFooter = () => {
                 <li key={item}>
                   <Link
                     href='/'
-                    className='text-gray-300 hover:text-blue-400 transition-colors'
+                    className='text-gray-500 hover:text-pink-600 transition-colors'
                   >
                     {item}
                   </Link>
@@ -109,7 +109,7 @@ const AppFooter = () => {
                     }
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='text-gray-300 hover:text-blue-400 hover:underline'
+                    className='text-gray-500 hover:text-pink-600 hover:underline'
                   >
                     {item}
                   </a>
@@ -136,14 +136,14 @@ const AppFooter = () => {
             <h4 className='text-lg font-semibold mb-3'>
               {footerData.needHelp.title}
             </h4>
-            <p className='text-sm text-gray-300 mb-6'>
+            <p className='text-sm text-gray-500 mb-6'>
               {footerData.needHelp.content}
             </p>
 
             <h4 className='text-lg font-semibold mb-3'>
               {footerData.experienceCenter.title}
             </h4>
-            <p className='text-sm text-gray-300'>
+            <p className='text-sm text-gray-500'>
               {footerData.experienceCenter.address}
             </p>
           </div>
@@ -170,14 +170,15 @@ const AppFooter = () => {
 
         {/* Bottom */}
         <div className='mt-6 pt-4 border-t border-gray-600 flex flex-col sm:flex-row items-center justify-between'>
-          <Image
+          {/* <Image
             src={footerData.copyright.logo}
             width={80}
             height={40}
             alt='GenZ Travels'
             className='mb-2 sm:mb-0'
-          />
-          <p className='text-gray-300 text-sm text-center sm:text-left'>
+          /> */}
+          <h1 className='text-2xl font-semibold font-cursive tracking-wider text-primary'>Orizo</h1>
+          <p className='text-gray-500 text-sm text-center sm:text-left'>
             {footerData.copyright.text}
           </p>
         </div>

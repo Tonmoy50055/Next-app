@@ -12,7 +12,7 @@ import { tagTypesList } from '../tagTypes/tag-types'
 
 const mutex = new Mutex()
 export const baseQuery = fetchBaseQuery({
-  baseUrl: 'https://api.genztravels.net',
+  baseUrl: 'https://clothing-app-backend-l2bf.onrender.com',
   credentials: 'include',
   prepareHeaders: (headers) => {
     const token = useAuthStore.getState().token

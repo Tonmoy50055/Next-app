@@ -29,6 +29,7 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
 
   const handleNavigation = (key: string) => {
     const path = SIDEBAR_ROUTES[key]
+
     if (path) {
       router.push(`/dashboard/${path}`)
     }
@@ -80,7 +81,7 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
           {!collapsed && (
             <div className="flex items-center gap-2">
               {config.branding.logo}
-              <span className="text-sm font-bold text-gray-300 text-nowrap tracking-wide">
+              <span className="text-sm font-bold text-gray-200 text-nowrap tracking-wide">
                 {config.branding.label}
               </span>
             </div>
@@ -99,7 +100,7 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
             mode="inline"
             inlineCollapsed={collapsed}
             items={config.menu}
-            className={`bg-transparent border-0 text-white  font-medium ${collapsed ? 'collapsed-menu' : ''
+            className={`bg-transparent border-0 text-white font-semibold! ${collapsed ? 'collapsed-menu' : ''
               }`}
             selectedKeys={[
               Object.keys(SIDEBAR_ROUTES).find((key) =>
@@ -112,8 +113,7 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
 
         <div className="p-4 border-t border-white/10">
           <div
-            className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'
-              }`}
+            className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}
           >
             <Avatar size={collapsed ? 36 : 40} icon={<UserOutlined />} />
 
