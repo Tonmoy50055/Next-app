@@ -4,6 +4,7 @@ import FeatureSection from '@/components/FeatureSection'
 import Hero from '@/components/Hero'
 import NewArraivals from '@/components/NewArraivals'
 import WhatsAppChat from '@/components/WhatsAppWidget'
+import AppFooter from '@/components/Footer'
 // import { generateHomeMetadata } from '@/lib/metadata/home'
 
 // export const metadata = generateHomeMetadata()
@@ -15,6 +16,7 @@ export default function Home() {
       <Category />
       <FeatureSection />
       <NewArraivals />
+      <AppFooter/>
       {/* <WhatsAppChat />
       <BackToTop /> */}
     </div>

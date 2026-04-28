@@ -75,6 +75,13 @@ const Login: React.FC = () => {
       <div className='max-w-md w-full bg-white p-10 rounded-xl shadow-xl'>
         <div className='flex flex-col items-center mb-5'>
           <div className='space-y-2 text-center'>
+            <div className='w-full flex items-center justify-between py-2 horizantalPadding'>
+              <Link
+                href='/'
+              >
+                <h1 className='font-cursive text-3xl text-primary'>Orizo</h1>
+              </Link>
+            </div>
             <h1 className='text-3xl xs:text-3xl font-semibold text-gray-800'>
               Please Sign in
             </h1>

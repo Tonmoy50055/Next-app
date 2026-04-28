@@ -50,6 +50,13 @@ const Register: React.FC = () => {
       <div className='max-w-md w-full bg-white p-10 rounded-xl shadow-xl'>
         <div className='flex flex-col items-center mb-7'>
           <div className='space-y-2 text-center'>
+              <div className='w-full flex items-center justify-center py-2 '>
+                         <Link
+                           href='/'
+                           >
+                           <h1 className='font-cursive text-3xl text-primary'>Orizo</h1>
+                         </Link>
+                       </div>
             <h1 className='text-3xl font-semibold tracking-wide text-gray-800'>
               Create an Account
             </h1>
