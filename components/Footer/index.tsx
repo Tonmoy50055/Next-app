@@ -8,7 +8,11 @@ import instragram from '../../public/media/social-links/instagram.png'
 import linkedin from '../../public/media/social-links/linkedin.png'
 import tiktok from '../../public/media/social-links/tik-tok.png'
 import youtube from '../../public/media/social-links/youtube.png'
-
+import { FaFacebookF } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
+import { FaLinkedinIn } from "react-icons/fa";
+import { FaYoutube } from "react-icons/fa";
+import { FaTiktok } from "react-icons/fa";
 const footerData = {
   discover: {
     title: 'Explore',
@@ -25,14 +29,14 @@ const footerData = {
     title: 'Contact',
     info: ['info.genztravels@gmail.com', '+8801898-777394'],
     socialMedia: [
-      { icon: facebook, link: 'https://www.facebook.com/genztravelsbd' },
-      { icon: instragram, link: 'https://www.instagram.com/genztravels_' },
+      { icon: <FaFacebookF size={20} />, link: 'https://www.facebook.com/genztravelsbd' },
+      { icon: <FaInstagram size={20} />  , link: 'https://www.instagram.com/genztravels_' },
       {
-        icon: linkedin,
+        icon: <FaLinkedinIn size={20} />,
         link: 'https://www.linkedin.com/in/gen-z-travels-03240a399/',
       },
-      { icon: youtube, link: 'https://www.youtube.com/@GenZTravels-skr' },
-      { icon: tiktok, link: 'https://www.tiktok.com/@genztravels_' },
+      { icon: <FaYoutube size={20} />, link: 'https://www.youtube.com/@GenZTravels-skr' },
+      { icon: <FaTiktok size={20} />, link: 'https://www.tiktok.com/@genztravels_' },
     ],
   },
   needHelp: {
@@ -65,7 +69,7 @@ const footerData = {
 
 const AppFooter = () => {
   return (
-    <footer className='bg-secondary! topPadding text-white px-4 pb-5 lg:px-0 '>
+    <footer className='bg-secondary! topPadding text-black px-4 pb-5 lg:px-0 '>
       <div className='container max-w-screen-xl mx-auto'>
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5'>
           {/* Explore */}
@@ -78,7 +82,7 @@ const AppFooter = () => {
                 <li key={item}>
                   <Link
                     href='/'
-                    className='text-gray-300 hover:text-blue-400 transition-colors'
+                    className='text-gray-00 hover:text-blue-400 transition-colors'
                   >
                     {item}
                   </Link>
@@ -123,9 +127,10 @@ const AppFooter = () => {
                   key={index}
                   href={link}
                   target='_blank'
-                  className='hover:scale-110 transition-transform'
+                  className='hover:scale-110 transition-transform w-11 h-11 py-3 bg-white shadow-sm px-3  rounded-sm  text-black'
                 >
-                  <Image src={icon} alt='social' className='w-8 h-8' />
+                  {/* <Image src={icon} alt='social' className='w-8 h-8' /> */}
+               {icon}
                 </Link>
               ))}
             </div>

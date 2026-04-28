@@ -2,6 +2,7 @@ import { FiSearch } from 'react-icons/fi'
 import { GoHeart } from 'react-icons/go'
 import { IoPersonOutline } from 'react-icons/io5'
 import { BsHandbag } from "react-icons/bs"
+import Link from 'next/link'
 
 const navItems = ['New In', 'Shop', 'Dresses', 'Tops', 'Accessories', 'Sale'];
 
@@ -13,7 +14,7 @@ const Navbar = () => {
         <nav className="bg-white border-b border-gray-100 shadow w-full px-5 2xl:px-0">
             <div className='grid grid-cols-3 items-center max-w-screen-2xl mx-auto py-1 h-14 2xl:h-16'>
                 <div className="flex justify-start">
-                    <h1 className='text-2xl font-semibold font-cursive tracking-wider text-primary'>Orizo</h1>
+                    <h1 className='text-2xl font-semibold font-cursive tracking-wider text-primary'><Link href="/">Orizo</Link></h1>
                 </div>
 
                 <div className="flex justify-center h-full">
