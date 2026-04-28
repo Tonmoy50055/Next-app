@@ -5,7 +5,8 @@ import { RTKProviders } from '@/providers/rtk_providers'
 import ThemeProvider from '@/context/Theme'
 import Navbar from './Navbar/page'
 import '../../(public)/globals.css'
-import AdminProtectedRoute from '@/components/AdminProtectedRoute'
+import { cookies } from 'next/headers'
+import { verifyToken } from '@/data/verifyToken'
 
 const murechoSans = Murecho({
   variable: '--font-murecho-sans',
@@ -18,7 +19,14 @@ const satisfyCursive = Satisfy({
   subsets: ['latin'],
 })
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+
+  const token = (await cookies()).get('token')?.value
+  const decoded: any = token ? verifyToken(token) : null
+  const roles = decoded?.roles || []
+
+  const hasRole = roles?.length > 0
+  const role = roles[0]
 
   return (
     <html lang='en' suppressHydrationWarning data-scroll-behavior="smooth">
@@ -33,11 +41,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className='w-full min-h-screen'>
               <Navbar />
               <div className='flex w-full h-screen overflow-hidden'>
-                <Sidebar role='ADMIN' />
+                {hasRole && <Sidebar role={role} />}
                 <div className='flex-1 p-5 mt-16 overflow-y-auto'>
-                  {/* <AdminProtectedRoute> */}
-                    {children}
-                  {/* </AdminProtectedRoute> */}
+                  {children}
                 </div>
               </div>
             </div>

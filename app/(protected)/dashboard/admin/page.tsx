@@ -1,5 +1,7 @@
-import React from 'react'
+import { redirect } from 'next/navigation'
 
-export default function AdminPage({ children }: { children: React.ReactNode }) {
-  return <div>{children}</div>
+const page = () => {
+  return redirect('/dashboard/admin/products')
 }
+
+export default page

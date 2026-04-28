@@ -2,6 +2,7 @@
 
 import { Form, FormInput } from "@/components/Form"
 import FormFileUpload from "@/components/Form/FormFileUpload"
+import { useAddProductMutation } from "@/redux/api/features/product/productApi"
 import { ProductSchema } from "@/schema/product.schema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Switch } from "antd"
@@ -19,6 +20,8 @@ const AddProduct = () => {
             isAvailable: false,
         }))
     )
+
+    const [addProduct, { isLoading }] = useAddProductMutation();
 
     const handleSizeClick = (clickedSize: string) => {
         setSizes((prev) =>
@@ -41,7 +44,7 @@ const AddProduct = () => {
             sizes: selectedSizes
         }
 
-        console.log('PAYLOAD: ',payload)
+        console.log('PAYLOAD: ', payload)
     }
 
     return (
@@ -110,12 +113,18 @@ const AddProduct = () => {
                                     type="number"
                                     placeholder="1200"
                                 />
-
                                 <FormInput
                                     label="Discounted Price"
                                     name="discountedPrice"
                                     type="number"
                                     placeholder="1000"
+                                />
+
+                                <FormInput
+                                    label="Save Up To"
+                                    name="saveUpTo"
+                                    type="number"
+                                    placeholder="200"
                                 />
                             </div>
                         </div>

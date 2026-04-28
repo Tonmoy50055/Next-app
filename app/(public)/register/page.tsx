@@ -19,7 +19,7 @@ type SignupFormValues = {
 const Register: React.FC = () => {
   const [form] = Form.useForm()
   const [passwordVisible, setPasswordVisible] = useState(false)
-  const [register] = useRegisterMutation()
+  const [register, {isLoading}] = useRegisterMutation()
   const Navigate = useRouter()
 
   const onFinish = async (values: SignupFormValues) => {
@@ -164,6 +164,7 @@ const Register: React.FC = () => {
               htmlType='submit'
               className='mt-3 w-full bg-primary!'
               size='large'
+              loading={isLoading}
             >
               Sign up
             </Button>

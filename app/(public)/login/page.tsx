@@ -6,11 +6,12 @@ import { useLoginMutation } from '@/redux/api/features/auth/authApi'
 import { Button, Form, Input } from 'antd'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import React, { useEffect } from 'react'
 import Swal from 'sweetalert2'
 import PasswordInputClientField from './PasswordClientInput'
 import { FaRegUser } from "react-icons/fa6"
-
+import { useAuthStore } from '@/zustand/useAuthStore'
+import { ROLE_REDIRECT } from '@/constants/routes'
 
 type LoginFormValues = {
   username: string
@@ -18,15 +19,34 @@ type LoginFormValues = {
 }
 
 const Login: React.FC = () => {
-  const [login] = useLoginMutation()
+  const [login, { isLoading }] = useLoginMutation()
   const [form] = Form.useForm<LoginFormValues>()
   const navigate = useRouter()
+  const { logout } = useAuthStore()
+
+  useEffect(() => {
+    const token = document.cookie.includes('token')
+    if (!token) {
+      logout()
+    }
+  }, [])
 
   const onFinish = async (values: LoginFormValues) => {
     try {
       const res = await login(values).unwrap()
-      
+
       if (res.success) {
+        const user = verifyToken(res?.replyMessage?.token)
+
+        useAuthStore
+          .getState()
+          .setUser({ user, token: res?.replyMessage?.token })
+
+        const userRoles: string[] = user.roles || []
+
+        const redirectPath =
+          userRoles?.map((r) => ROLE_REDIRECT[r]).find(Boolean) || '/'
+
         Swal.fire({
           position: 'center',
           icon: 'success',
@@ -34,20 +54,18 @@ const Login: React.FC = () => {
           showConfirmButton: false,
           timer: 1500,
         }).then(() => {
-          const user = verifyToken(res?.replyMessage?.token);
+          const isProd = location.protocol === 'https:'
 
-          if (user?.roles?.includes('ADMIN')) {
-            return navigate.push('/dashboard/admin/add-package')
-          } else {
-            navigate.replace('/')
-          }
+          document.cookie = `token=${res.replyMessage.token}; path=/; max-age=86400; samesite=strict${isProd ? '; secure' : ''
+            }`
+          navigate.replace(redirectPath)
         })
       }
     } catch (error: any) {
       Swal.fire({
         icon: 'error',
         title: 'LOGIN FAILED',
-        text: error?.data?.message ?? 'INVALID USERNAME OR PASSWORD!',
+        text: error?.data?.message ?? 'INVALID EMAIL OR PASSWORD!',
       })
     }
   }
@@ -75,9 +93,9 @@ const Login: React.FC = () => {
           validateTrigger='onSubmit'
         >
           <Form.Item
-            name='username'
+            name='email'
             validateStatus=''
-            rules={[{ required: true, message: 'Please input your username!' }]}
+            rules={[{ required: true, message: 'Please input your email!' }]}
           >
             <Input
               prefix={<FaRegUser className='text-gray-400' />}
@@ -85,6 +103,7 @@ const Login: React.FC = () => {
               size='large'
               className='rounded-lg py-2! bg-white! px-2! border! border-gray-300! hover:border-blue-400!'
               variant='filled'
+              type='email'
             />
           </Form.Item>
           <Form.Item
@@ -114,6 +133,7 @@ const Login: React.FC = () => {
               htmlType='submit'
               className='mt-3 w-full bg-primary!'
               size='large'
+              loading={isLoading}
             >
               Sign in
             </Button>

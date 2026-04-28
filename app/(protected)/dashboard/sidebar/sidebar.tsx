@@ -119,12 +119,9 @@ const Sidebar = ({ role = 'ADMIN' }: { role: UserRole }) => {
 
             {!collapsed && (
               <div className="leading-tight">
-                <p className="text-xs font-semibold text-white">
+                <p className="text-base font-semibold text-white">
                   {user?.username}
                 </p>
-                <Tag className="text-[9px] border-none mt-1">
-                  {user?.sub}
-                </Tag>
               </div>
             )}
           </div>

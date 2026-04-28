@@ -24,6 +24,7 @@ export const ProductSchema = z.object({
   name: z.string().min(3).max(500),
   code: z.string().min(3),
   details: z.string().min(3),
+  category: z.string().min(2),
   price: z.string().optional(),
   discountedPrice: z.string().optional(),
   saveUpTo: z.string().optional(),
