@@ -2,13 +2,19 @@
 
 import { Form, FormInput } from "@/components/Form"
 import FormFileUpload from "@/components/Form/FormFileUpload"
-import { useAddProductMutation } from "@/redux/api/features/product/productApi"
+import { useAddProductMutation, useUpdateProductMutation } from "@/redux/api/features/product/productApi"
 import { ProductSchema } from "@/schema/product.schema"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Switch } from "antd"
-import { useState } from "react"
+import { message, Spin, Switch } from "antd"
+import { useEffect, useState } from "react"
+import { LoadingOutlined } from '@ant-design/icons';
 
-const AddProduct = () => {
+type props = {
+    showModal: () => void;
+    record?: any | null;
+}
+
+const AddProduct = ({ showModal, record }: props) => {
     const [inStock, setInStock] = useState(false)
     const [isNew, setIsNew] = useState(false)
 
@@ -21,7 +27,25 @@ const AddProduct = () => {
         }))
     )
 
+    useEffect(() => {
+        if (record) {
+            setInStock(record.inStock);
+            setIsNew(record.isNew);
+            if (record?.sizes && Array.isArray(record.sizes)) {
+                setSizes((prev) =>
+                    prev.map((item) => ({
+                        ...item,
+                        isAvailable: record.sizes.some(
+                            (s: any) => s.size === item.size
+                        ),
+                    }))
+                );
+            }
+        }
+    }, [record])
+
     const [addProduct, { isLoading }] = useAddProductMutation();
+    const [updateProduct, { isLoading: isProductUpdating }] = useUpdateProductMutation();
 
     const handleSizeClick = (clickedSize: string) => {
         setSizes((prev) =>
@@ -33,24 +57,77 @@ const AddProduct = () => {
         );
     }
 
+    const isUpdating = record?.id ? true : false;
 
-    const submitHandler = (data: any) => {
+    const submitHandler = async (data: any) => {
+        const formData = new FormData();
+
         const selectedSizes = sizes.filter(s => s.isAvailable)
+        const { images, ...rest } = data;
+        const { images: _, ...recordWithoutImages } = record || {};
+
+        const uploadedFiles: File[] = []
+        const existingUrls: string[] = []
+
+        images?.forEach((item: any) => {
+            // Case A: Backend URL string
+            if (typeof item === 'string') {
+                existingUrls.push(item);
+                return;
+            }
+
+            // Case B: AntD UploadFile with URL (existing image)
+            if (item?.url && typeof item.url === 'string') {
+                existingUrls.push(item.url);
+                return;
+            }
+
+            // Case C: AntD UploadFile (new upload)
+            if (item?.originFileObj instanceof File) {
+                uploadedFiles.push(item.originFileObj);
+                return;
+            }
+
+            // Case D: Direct File object
+            if (item instanceof File) {
+                uploadedFiles.push(item);
+            }
+        });
 
         const payload = {
-            ...data,
+            ...(isUpdating ? recordWithoutImages : {}),
+            ...rest,
             inStock,
             isNew,
-            sizes: selectedSizes
+            sizes: selectedSizes,
+            images: existingUrls,
         }
 
-        console.log('PAYLOAD: ', payload)
+        formData.append('product', JSON.stringify(payload));
+
+        uploadedFiles.forEach((file) => {
+            formData.append('images', file);
+        });
+
+        try {
+            if (isUpdating) {
+                await updateProduct({ body: formData, productId: record?.id }).unwrap();
+            } else {
+                await addProduct({ body: formData }).unwrap();
+            }
+
+            message.success(`Product ${isUpdating ? 'update' : 'added'} successfully`);
+            showModal()
+        } catch (error) {
+            message.error(`Failed to ${isUpdating ? 'update' : 'add'} product!`);
+            console.log("Error: ", error);
+        }
     }
 
     return (
         <div className='w-full h-full p-3'>
             <div className='mb-4'>
-                <p className='text-xl font-semibold'>Add New Product</p>
+                <p className='text-xl font-semibold'>{isUpdating ? 'Update' : 'Add'} Product</p>
                 <p className="text-sm text-gray-500">Fill in product details below</p>
             </div>
 
@@ -58,7 +135,9 @@ const AddProduct = () => {
                 <Form
                     id="add-product"
                     onSubmit={submitHandler}
+                    defaultValues={record || {}}
                     resolver={zodResolver(ProductSchema)}
+                    mode="onChange"
                 >
                     <div className="space-y-8">
                         <div>
@@ -176,7 +255,7 @@ const AddProduct = () => {
                             </p>
 
                             <FormFileUpload
-                                name="attachments"
+                                name="images"
                                 label="Upload Images"
                                 acceptTypes=".png,.jpg,.jpeg"
                                 multiple={true}
@@ -187,9 +266,15 @@ const AddProduct = () => {
                         <div>
                             <button
                                 type="submit"
-                                className="w-full h-12 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-pink-600 transition-all"
+                                className="w-full h-12 bg-primary text-white font-semibold rounded-lg flex items-center justify-center gap-2 shadow-md hover:bg-pink-600 transition-all cursor-pointer"
+                                disabled={isLoading}
                             >
-                                Create Product
+                                <Spin
+                                    className="text-white!"
+                                    indicator={<LoadingOutlined spin />}
+                                    spinning={isLoading || isProductUpdating}
+                                />
+                                {isUpdating ? 'Update Product' : 'Create Product'}
                             </button>
                         </div>
 

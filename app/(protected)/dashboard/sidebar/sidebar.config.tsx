@@ -1,23 +1,15 @@
-import {
-  CompassOutlined,
-  GlobalOutlined,
-  HeartOutlined,
-  SettingOutlined,
-  TeamOutlined,
-  BarChartOutlined,
-} from '@ant-design/icons'
-import { Zap, ShieldAlert, Briefcase, User } from 'lucide-react'
 import { RoleSidebarConfig } from './sidebar.types'
-import { AiOutlineEdit, AiOutlinePlus } from 'react-icons/ai'
 import { GiClothes } from "react-icons/gi"
 import { MdOutlineInventory2 } from 'react-icons/md'
+import { BiCategory } from "react-icons/bi"
+import { TbCategory2 } from "react-icons/tb"
 
 export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
   ADMIN: {
     theme: {
       primary: '#ffffff',
       background: '#E75480',
-      selectedBg: 'rgba(79,70,229,0.18)',
+      selectedBg: '#C73A66',
       hoverBg: 'rgba(255,255,255,0.06)',
       border: '#ffffff',
       footerBg: 'rgba(255,255,255,0.04)',
@@ -32,8 +24,17 @@ export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
         label: 'Products',
         icon: <MdOutlineInventory2 className="text-lg! opacity-80" />,
       },
+      {
+        key: 'categories',
+        label: 'Categories',
+        icon: <BiCategory className="text-lg! opacity-80" />,
+      },
+      {
+        key: 'specialCategories',
+        label: 'Special Categories',
+        icon: <TbCategory2 className="text-lg! opacity-80" />,
+      },
       // { type: 'divider' },
-      // { key: 'settings', icon: <SettingOutlined />, label: 'Settings' },
     ],
   },
 

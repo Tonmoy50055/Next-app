@@ -13,6 +13,7 @@ import { FaInstagram } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa";
 import { FaTiktok } from "react-icons/fa";
+
 const footerData = {
   discover: {
     title: 'Explore',
@@ -30,7 +31,7 @@ const footerData = {
     info: ['info.orizo@gmail.com', '+8801898-777394'],
     socialMedia: [
       { icon: <FaFacebookF size={20} />, link: 'https://www.facebook.com/genztravelsbd' },
-      { icon: <FaInstagram size={20} />  , link: 'https://www.instagram.com/genztravels_' },
+      { icon: <FaInstagram size={20} />, link: 'https://www.instagram.com/genztravels_' },
       {
         icon: <FaLinkedinIn size={20} />,
         link: 'https://www.linkedin.com/in/gen-z-travels-03240a399/',
@@ -108,8 +109,8 @@ const AppFooter = () => {
                       isPhone
                         ? 'https://wa.me/+8801898777394'
                         : isEmail
-                        ? `mailto:${item}`
-                        : '#'
+                          ? `mailto:${item}`
+                          : '#'
                     }
                     target='_blank'
                     rel='noopener noreferrer'
@@ -127,10 +128,9 @@ const AppFooter = () => {
                   key={index}
                   href={link}
                   target='_blank'
-                  className='hover:scale-110 transition-transform w-11 h-11 py-3 bg-white shadow-sm px-3  rounded-sm  text-black'
+                  className='hover:scale-110 w-11 h-11 py-3 bg-white px-3 rounded-sm  text-black transition-all! duration-300!'
                 >
-                  {/* <Image src={icon} alt='social' className='w-8 h-8' /> */}
-               {icon}
+                  {icon}
                 </Link>
               ))}
             </div>

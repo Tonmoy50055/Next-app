@@ -1,59 +1,26 @@
-import React from 'react'
-
-export type tourPlanType = {
-  _id: number
-  day: string
-  description: string
-  inclusions: string[]
-}[]
-
-export type OfferPackageTypes = {
-  authorId: string
-  _id: number
-  title: string
-  tourDescription: string
-  price: number
-  duration: string
-  destination: string
-  isHotDeal: boolean
-  region: string
-  image: string
-  inclusions: string[]
-  rating: number
-  tourPlan: tourPlanType
+export interface TProductSize {
+  size: string;
+  isAvailable: boolean;
 }
 
-export type TQueryParam = {
-  name: string
-  value: boolean | React.Key
-}
+export interface TProduct {
+  id: string;
 
-export type Country = {
-  _id?: string
-  countryName?: string
-  __v?: number
-  bankTime?: string
-  capital?: string
-  countryCode?: string
-  exchangeRate?: string
-  localTime?: string
-  telephoneCode?: string
-}
+  name: string;
+  code: string;
 
-export type GetAllCountryResponse = {
-  replyMessage: Country[]
-}
+  price: number;
+  discountedPrice?: number;
+  saveUpTo?: number;
 
-export type CountryDetails = {
-  _id?: string
-  countryName?: string
-  __v?: number
-  bankTime?: string
-  capital?: string
-  countryCode?: string
-  exchangeRate?: string
-  localTime?: string
-  telephoneCode?: string
-  visaRequirmentDescription?: string
-  countryImage?: string
+  sizes: TProductSize[];
+
+  details: string;
+  images: string[];
+
+  category: string;
+  specialCategory?: string | null;
+
+  inStock: boolean;
+  isNew: boolean;
 }

@@ -1,17 +1,11 @@
-export const tagTypes = {
-  VISA: 'VISA',
-  PACKAGE: 'PACKAGE',
-  MYPROFILE_SHOW: 'MYPROFILE_SHOW',
-  MYPROFILE_EDIT: 'MYPROFILE/EDIT',
-  USER_DELETE: 'USER/DELETE',
-} as const;
+export enum TagTypes {
+  'PRODUCT' = 'PRODUCT',
+  'CATEGORY' = 'CATEGORY',
+  'SPECIAL_CATEGORY' = 'SPECIAL_CATEGORY',
+}
 
-export type TagTypes = (typeof tagTypes)[keyof typeof tagTypes];
-
-export const tagTypesList: TagTypes[] = [
-  tagTypes.VISA,
-  tagTypes.MYPROFILE_EDIT,
-  tagTypes.USER_DELETE,
-  tagTypes.MYPROFILE_SHOW,
-  tagTypes.PACKAGE,
+export const tagTypeList = [
+  TagTypes['PRODUCT'],
+  TagTypes['CATEGORY'],
+  TagTypes['SPECIAL_CATEGORY'],
 ]

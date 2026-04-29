@@ -26,7 +26,7 @@ const BackToTop = () => {
   return (
     <button
       onClick={scrollToTop}
-      className='bg-blue-700 w-12 h-12 hover:bg-blue-800 text-white rounded-full fixed right-5 bottom-24 cursor-pointer flex justify-center items-center transition-all'
+      className='bg-primary w-12 h-12 hover:bg-blue-800 text-white rounded-full fixed right-5 bottom-24 cursor-pointer flex justify-center items-center transition-all'
     >
       <BiArrowToTop className='w-6 h-6' />
     </button>

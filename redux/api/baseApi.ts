@@ -8,7 +8,7 @@ import {
   FetchBaseQueryError,
 } from '@reduxjs/toolkit/query/react'
 import { Mutex } from 'async-mutex'
-import { tagTypesList } from '../tagTypes/tag-types'
+import { tagTypeList } from '../tagTypes/tag-types'
 
 const mutex = new Mutex()
 export const baseQuery = fetchBaseQuery({
@@ -71,6 +71,6 @@ export const baseQueryWithRefreshToken: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: 'baseApi',
   baseQuery: baseQueryWithRefreshToken,
-  tagTypes: tagTypesList,
+  tagTypes: tagTypeList,
   endpoints: () => ({}),
 })

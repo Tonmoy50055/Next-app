@@ -26,9 +26,9 @@ export const ProductSchema = z.object({
   details: z.string().min(3),
   category: z.string().min(2),
   price: z.string().optional(),
-  discountedPrice: z.string().optional(),
-  saveUpTo: z.string().optional(),
-  attachments: MultipleFilesSchema,
+  discountedPrice: z.string().nullable().optional(),
+  saveUpTo: z.string().nullable().optional(),
+  images: MultipleFilesSchema,
 })
 
 export type PackageFromType = z.infer<typeof ProductSchema>

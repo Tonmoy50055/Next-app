@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { handleClickOnPageTop } from '@/data/HandleOnTop'
 
-
 const page = () => {
     return (
         <nav className={`fixed top-0 z-99 w-full h-16 flex items-center justify-center bg-white shadow`}>
