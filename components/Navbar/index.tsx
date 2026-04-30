@@ -1,12 +1,12 @@
+import Link from 'next/link'
 import { FiSearch } from 'react-icons/fi'
 import { GoHeart } from 'react-icons/go'
 import { IoPersonOutline } from 'react-icons/io5'
-import { BsHandbag } from "react-icons/bs"
-import Link from 'next/link'
+import AddToCart from './AddToCart';
 
 const navItems = ['New In', 'Shop', 'Dresses', 'Tops', 'Accessories', 'Sale'];
 
-const navActionClass = "p-3 cursor-pointer bg-gray-100 rounded-xl border border-transparent hover:border-primary group transition-all! duration-300";
+const navActionClass = "p-3 cursor-pointer bg-gray-100 rounded-xl border border-transparent hover:border-primary group active:scale-90 transition-all! duration-300!";
 const navActionItemClass = "text-gray-900 text-xl group-hover:text-primary! transition-all! duration-300!";
 
 const Navbar = () => {
@@ -48,9 +48,7 @@ const Navbar = () => {
                     <div className={navActionClass}>
                         <GoHeart className={navActionItemClass} />
                     </div>
-                    <div className={navActionClass}>
-                        <BsHandbag className={navActionItemClass} />
-                    </div>
+                    <AddToCart />
                 </div>
             </div>
         </nav>

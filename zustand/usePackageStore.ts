@@ -1,12 +1,11 @@
-import { OfferPackageTypes } from '@/types'
-import { create } from 'zustand'
+// import { create } from 'zustand'
 
-interface PackageState {
-  packages: OfferPackageTypes[]
-  setPackages: (data: OfferPackageTypes[]) => void
-}
+// interface PackageState {
+//   packages: any[]
+//   setPackages: (data: any[]) => void
+// }
 
-export const usePackageStore = create<PackageState>((set) => ({
-  packages: [],
-  setPackages: (data) => set({ packages: data }),
-}))
+// export const usePackageStore = create<PackageState>((set) => ({
+//   packages: [],
+//   setPackages: (data) => set({ packages: data }),
+// }))

@@ -11,6 +11,7 @@ import { RiLoopLeftLine } from "react-icons/ri"
 import { IoWalletOutline } from "react-icons/io5"
 
 
+// Sample data
 export const categories = [
   {
     title: "Dresses",
