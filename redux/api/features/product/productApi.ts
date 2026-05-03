@@ -13,6 +13,14 @@ const productApi = baseApi.injectEndpoints({
             providesTags: [TagTypes.PRODUCT]
         }),
 
+        getFilteredProducts: builder.query({
+            query: ({ page = 0, size = 10, searchParams }) => ({
+                url: `/api/product/search-products?page=${page}&size=${size}`,
+                method: 'GET',
+                params: searchParams,
+            }),
+        }),
+
         getCategory: builder.query({
             query: () => ({
                 url: `/api/category/get-all-categories`,
@@ -90,6 +98,7 @@ const productApi = baseApi.injectEndpoints({
 
 export const {
     useGetProductsQuery,
+    useGetFilteredProductsQuery,
     useAddProductMutation,
     useDeleteProductMutation,
     useUpdateProductMutation,

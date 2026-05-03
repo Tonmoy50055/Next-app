@@ -2,26 +2,59 @@
 
 import AddProduct from "@/components/dashboard/products/AddProduct";
 import GlobalModal from "@/components/shared/GlobalModal";
-import { useDeleteProductMutation, useGetProductsQuery } from "@/redux/api/features/product/productApi";
-import { useState } from "react";
+import { useDeleteProductMutation, useGetFilteredProductsQuery, useGetProductsQuery } from "@/redux/api/features/product/productApi";
+import { useEffect, useState } from "react";
 import { GoPlus } from "react-icons/go";
 import { TProduct } from './../../../../../types';
 import { baseColumns } from "@/components/Table/base.columns";
 import { message, Modal, Table } from "antd";
 import ProductDetails from "@/components/dashboard/products/ProductDetails";
 import { QuestionCircleOutlined } from '@ant-design/icons';
+import { buildQueryString } from "@/utils/utils";
+import FilterChips from "@/components/shared/FilterChips";
 
 const page = () => {
+    const [deleteProduct, { isLoading: isDeleting }] = useDeleteProductMutation();
     const [isAddProductModalOpen, setIsAddProductModalOpen] = useState(false);
     const [isViewDetailsModalOpen, setIsViewDetailsModalOpen] = useState(false);
 
     const [record, setRecord] = useState<TProduct | null>(null);
     const [paginationProps, setPaginationProps] = useState({ page: 0, size: 10 });
+    const [tableKey, setTableKey] = useState(0);
+    const [searchText, setSearchText] = useState<Record<string, string>>({});
+    const [searchParams, setSearchParams] = useState('');
 
-    const [deleteProduct, { isLoading: isDeleting }] = useDeleteProductMutation();
-    const { data, isLoading } = useGetProductsQuery({ page: paginationProps.page, size: paginationProps.size });
-    const products = data?.replyMessage?.content || [];
-    const totalElements = data?.replyMessage?.totalElements || 0;
+    useEffect(() => {
+        const handler = setTimeout(() => {
+            const searchTextQuery = buildQueryString(searchText as Record<string, string>);
+
+            if (searchTextQuery) {
+                const finalQuery = [searchTextQuery]
+                    .filter(Boolean)
+                    .join("&");
+
+                setSearchParams(finalQuery);
+            } else {
+                setSearchParams('');
+            }
+        }, 500);
+
+        return () => clearTimeout(handler);
+    }, [searchText]);
+
+    const hasSearch = Boolean(searchParams);
+    const mainQuery = useGetProductsQuery(
+        { page: paginationProps.page, size: paginationProps.size },
+        { skip: hasSearch });
+    const filterQuery = useGetFilteredProductsQuery(
+        { page: paginationProps.page, size: paginationProps.size, searchParams },
+        { skip: !hasSearch });
+
+
+    const products = searchParams && filterQuery ? filterQuery?.data?.replyMessage?.content : mainQuery.data?.replyMessage?.content;
+    const totalElement = searchParams && filterQuery ? filterQuery?.data?.replyMessage?.totalElements : mainQuery.data?.replyMessage?.totalElements;
+    const loading = searchParams && filterQuery ? filterQuery?.isLoading : mainQuery.isLoading;
+
 
     const handleViewDetails = (record: TProduct) => {
         setRecord(record);
@@ -84,19 +117,28 @@ const page = () => {
                 </div>
             </div>
 
+            {Object.keys(searchText).length > 0 &&
+                <FilterChips
+                    searchText={searchText}
+                    setSearchText={setSearchText}
+                    setTableKey={setTableKey}
+                />
+            }
+
             <div className="mt-5 w-full p-5">
                 <Table<TProduct>
-                    columns={baseColumns({ handleViewDetails, handleEditProduct, handleDeleteProduct })}
+                    key={tableKey}
+                    columns={baseColumns({ handleViewDetails, handleEditProduct, handleDeleteProduct, setSearchText })}
                     dataSource={products}
                     rowKey={(record) => record.id}
-                    loading={isLoading}
+                    loading={loading}
                     className="w-full! overflow-x-auto! bg-white! rounded-lg! p-2!"
                     scroll={{ x: true }}
                     bordered
                     pagination={{
                         current: paginationProps.page + 1,
                         pageSize: paginationProps.size,
-                        total: totalElements || 0,
+                        total: totalElement || 0,
                         showSizeChanger: true,
                         pageSizeOptions: ['10', '20', '50', '100'],
                         position: ['bottomRight'],

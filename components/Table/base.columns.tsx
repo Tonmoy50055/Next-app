@@ -5,6 +5,7 @@ import { HiOutlineViewfinderCircle } from "react-icons/hi2";
 import { EllipsisOutlined } from "@ant-design/icons";
 import { TbDatabaseEdit } from "react-icons/tb";
 import { RiDeleteBinLine } from "react-icons/ri";
+import { getColumnSearchProps } from "@/utils/getColumnsSearchProps";
 
 
 type menuProps = {
@@ -18,6 +19,7 @@ type props = {
     handleViewDetails: (record: TProduct) => void;
     handleEditProduct: (record: TProduct) => void;
     handleDeleteProduct: (record: TProduct) => void;
+    setSearchText: React.Dispatch<React.SetStateAction<Record<string, string>>>;
 }
 
 const actionMenu = ({ record, handleViewDetails, handleEditProduct, handleDeleteProduct }: menuProps) => {
@@ -47,7 +49,7 @@ const actionMenu = ({ record, handleViewDetails, handleEditProduct, handleDelete
     ]
 };
 
-export const baseColumns = ({ handleViewDetails, handleEditProduct, handleDeleteProduct }: props): ColumnsType<TProduct> => {
+export const baseColumns = ({ handleViewDetails, handleEditProduct, handleDeleteProduct, setSearchText }: props): ColumnsType<TProduct> => {
     return [
         {
             title: <p className="text-nowrap font-semibold text-center text-gray-600">Product Code</p>,
@@ -56,6 +58,11 @@ export const baseColumns = ({ handleViewDetails, handleEditProduct, handleDelete
             width: 140,
             ellipsis: true,
             render: (text: string) => <p className="truncate text-center">{text}</p>,
+            ...getColumnSearchProps({
+                dataIndex: 'code',
+                setSearchText,
+                style: 'bg-primary',
+            }),
         },
         {
             title: <p className="text-nowrap font-semibold text-center text-gray-600">Product Name</p>,
@@ -63,6 +70,11 @@ export const baseColumns = ({ handleViewDetails, handleEditProduct, handleDelete
             key: "name",
             ellipsis: true,
             render: (text: string) => <p className="truncate text-center">{text}</p>,
+            ...getColumnSearchProps({
+                dataIndex: 'name',
+                setSearchText,
+                style: 'bg-primary',
+            }),
         },
         {
             title: <p className="text-nowrap font-semibold text-center text-gray-600">Product Price</p>,
@@ -97,7 +109,9 @@ export const baseColumns = ({ handleViewDetails, handleEditProduct, handleDelete
             dataIndex: "details",
             key: "details",
             ellipsis: true,
-            render: (text: string) => <p className="truncate text-center">{text}</p>,
+            render: (text: string) => <p className="text-center truncate w-100" title={text}>
+                {text}
+            </p>,
         },
         {
             title: <p className="text-nowrap font-semibold text-center text-gray-600">Product category</p>,

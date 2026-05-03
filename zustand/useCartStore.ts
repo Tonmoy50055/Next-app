@@ -12,11 +12,12 @@ interface CartItem {
 interface CartState {
     cartItems: CartItem[]
     setCartItems: (data: CartItem[]) => void
-    removeItem: (id: string | number) => void
+    removeItem: (id: string | number, size: string) => void
     clearCart: () => void
     getCartCount: () => number
+    getCartTotal: () => number
     addItem: (item: CartItem) => void
-    Decrement: (id: string | number) => void
+    Decrement: (id: string | number, size: string) => void
 }
 
 export const useCartStore = create<CartState>((set, get) => ({
@@ -24,33 +25,41 @@ export const useCartStore = create<CartState>((set, get) => ({
 
     setCartItems: (data) => set({ cartItems: data }),
 
-    Decrement: (id: string | number) =>
+    Decrement: (id: string | number, size: string) =>
         set((state) => ({
             cartItems: state.cartItems
                 .map((item) =>
-                    item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+                    (item.id === id && item.size === size)
+                        ? { ...item, quantity: item.quantity - 1 }
+                        : item
                 )
                 .filter((item) => item.quantity > 0),
         })),
 
-    removeItem: (id) =>
+    removeItem: (id: string | number, size: string) =>
         set((state) => ({
-            cartItems: state.cartItems.filter((item) => item.id !== id),
+            cartItems: state.cartItems.filter(
+                (item) => !(item.id === id && item.size === size)
+            ),
         })),
 
     clearCart: () => set({ cartItems: [] }),
 
     getCartCount: () => get().cartItems.reduce((acc, item) => acc + item.quantity, 0),
+    getCartTotal: () => get().cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0),
 
     addItem: (newItem: CartItem) => {
         const { cartItems } = get();
-        const existingItem = cartItems.find((item) => item.id === newItem.id);
+
+        const existingItem = cartItems.find(
+            (item) => item?.id === newItem?.id && item?.size === newItem?.size
+        );
 
         if (existingItem) {
             set({
                 cartItems: cartItems.map((item) =>
-                    item.id === newItem.id
-                        ? { ...item, quantity: item.quantity + 1 }
+                    item?.id === newItem?.id && item?.size === newItem?.size
+                        ? { ...item, quantity: item?.quantity + 1 }
                         : item
                 ),
             });

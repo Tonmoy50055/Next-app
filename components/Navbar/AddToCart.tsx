@@ -5,21 +5,28 @@ import { Drawer, Divider } from "antd"
 import { useState } from "react"
 import { BsHandbag, BsTrash3, BsPlus, BsDash } from "react-icons/bs"
 import { useCartStore } from "@/zustand/useCartStore"
+import { useRouter } from 'next/navigation';
 
 const navActionClass = "p-3 cursor-pointer bg-gray-100 rounded-xl border border-transparent hover:border-primary group active:scale-90 transition-all duration-300 relative"
 const navActionItemClass = "text-gray-900 text-xl group-hover:text-primary transition-all duration-300"
 
 
 const AddToCart = () => {
+    const router = useRouter();
     const [open, setOpen] = useState(false)
 
-    // Get store actions and state
-    const { cartItems, removeItem, clearCart, addItem, getCartCount, Decrement } = useCartStore()
+    const { cartItems, removeItem, clearCart, addItem, getCartCount, getCartTotal, Decrement } = useCartStore()
 
     const count = getCartCount()
+    const total = getCartTotal()
 
     const showDrawer = () => setOpen(true)
     const onClose = () => setOpen(false)
+
+    const handleCheckoutClick = () => {
+        setOpen(false)
+        router.push('/checkout')
+    }
 
     return (
         <>
@@ -57,7 +64,7 @@ const AddToCart = () => {
                             </div>
                         ) : (
                             cartItems.map((item: any) => (
-                                <div key={item.id} className="flex items-center gap-4 bg-gray-50 p-3 rounded-sm border border-gray-100">
+                                <div key={`${item.id}-${item.size}`} className="flex items-center gap-4 bg-gray-50 p-3 rounded-sm border border-gray-100">
                                     <div className="w-16 h-16 bg-gray-200 rounded-xl flex items-center justify-center text-[10px] text-gray-400 overflow-hidden relative">
                                         <Image src={item.image} alt={item.name} fill className="object-cover object-top" />
                                     </div>
@@ -71,15 +78,15 @@ const AddToCart = () => {
 
                                             <div className="flex items-center bg-white border border-gray-200 rounded-lg overflow-hidden">
                                                 <button
-                                                    onClick={() => Decrement(item.id)}
-                                                    className="p-1 hover:bg-gray-100 text-gray-600 transition-colors"
+                                                    onClick={() => Decrement(item.id, item.size)}
+                                                    className="p-1 hover:bg-gray-100 text-gray-600 transition-colors cursor-pointer"
                                                 >
                                                     <BsDash size={18} />
                                                 </button>
                                                 <span className="px-3 font-medium text-sm">{item.quantity}</span>
                                                 <button
                                                     onClick={() => addItem(item)}
-                                                    className="p-1 hover:bg-gray-100 text-gray-600 transition-colors"
+                                                    className="p-1 hover:bg-gray-100 text-gray-600 transition-colors cursor-pointer"
                                                 >
                                                     <BsPlus size={18} />
                                                 </button>
@@ -88,8 +95,8 @@ const AddToCart = () => {
                                     </div>
 
                                     <button
-                                        onClick={() => removeItem(item.id)}
-                                        className="text-gray-400 hover:text-red-500 transition-colors"
+                                        onClick={() => removeItem(item.id, item.size)}
+                                        className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
                                     >
                                         <BsTrash3 size={18} />
                                     </button>
@@ -103,9 +110,11 @@ const AddToCart = () => {
                             <Divider className="my-4" />
                             <div className="flex justify-between items-center mb-6">
                                 <span className="text-gray-500 font-medium">Subtotal</span>
-                                {/* <span className="text-2xl font-bold text-gray-900">${total.toFixed(2)}</span> */}
+                                <span className="text-2xl font-bold text-gray-900">${total.toFixed(2)}</span>
                             </div>
-                            <button className="w-full bg-primary text-white py-3 rounded-lg font-bold hover:opacity-90 active:scale-[0.98] transition-all">
+                            <button 
+                            onClick={handleCheckoutClick}
+                            className="w-full bg-primary text-white py-3 cursor-pointer rounded-lg font-bold hover:opacity-90 active:scale-[0.98] transition-all">
                                 Checkout Now
                             </button>
                         </div>
