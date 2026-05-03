@@ -1,6 +1,5 @@
 import Swal from 'sweetalert2';
 import { baseApi } from '../../baseApi';
-import { tagTypes } from '@/redux/tagTypes/tag-types';
 
 const myProfileApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -9,7 +8,6 @@ const myProfileApi = baseApi.injectEndpoints({
         url: '/auth/profile',
         method: 'GET',
       }),
-      providesTags: [tagTypes.MYPROFILE_EDIT],
     }),
     userInfoEdit: builder.mutation({
       query: (data) => ({
@@ -17,7 +15,6 @@ const myProfileApi = baseApi.injectEndpoints({
         method: 'PUT',
         body: data.data,
       }),
-      invalidatesTags: [tagTypes.MYPROFILE_EDIT],
     }),
     userDelete: builder.mutation({
       query: ({ id }) => ({
@@ -44,7 +41,6 @@ const myProfileApi = baseApi.injectEndpoints({
           });
         }
       },
-      invalidatesTags: [tagTypes.USER_DELETE],
     }),
   }),
 });

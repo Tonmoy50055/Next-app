@@ -46,6 +46,7 @@ const productApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: [TagTypes.PRODUCT]
         }),
+        
         updateProduct: builder.mutation({
             query: ({ body, productId }) => ({
                 url: `/api/product/update-product-by-id/${productId}`,
@@ -93,6 +94,14 @@ const productApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: [TagTypes.SPECIAL_CATEGORY]
         }),
+
+        addOrder: builder.mutation({
+            query: ({ body }) => ({
+                url: `/api/order/add-order`,
+                method: 'Post',
+                body: body,
+            }),
+        }),
     }),
 });
 
@@ -108,4 +117,5 @@ export const {
     useDeleteCategoryMutation,
     useAddSpecialCategoryMutation,
     useDeleteSpecialCategoryMutation,
+    useAddOrderMutation,
 } = productApi;

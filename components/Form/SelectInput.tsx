@@ -1,10 +1,9 @@
-import { OfferPackageTypes } from '@/types'
 import { Select } from 'antd'
 import Image from 'next/image'
 import React, { ReactNode } from 'react'
 
 interface SelectInputProps {
-  options: OfferPackageTypes[]
+  options: any[]
   placeholder?: ReactNode
 }
 

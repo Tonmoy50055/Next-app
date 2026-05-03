@@ -11,7 +11,7 @@ const ProductDetailsClient = ({ product }: { product: TProduct }) => {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState(product?.images?.[0]);
 
-  const addItem = useCartStore((state) => state.addItem);
+  const { addItem, setIsDrawerOpen } = useCartStore();
 
   const hasDiscount = product?.discountedPrice && product?.discountedPrice < product?.price;
 
@@ -29,6 +29,7 @@ const ProductDetailsClient = ({ product }: { product: TProduct }) => {
       quantity: 1,
       image: product.images?.[0] || "",
     });
+    setIsDrawerOpen(true);
   }
 
   return (

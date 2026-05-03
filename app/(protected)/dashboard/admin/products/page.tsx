@@ -2,7 +2,7 @@
 
 import AddProduct from "@/components/dashboard/products/AddProduct";
 import GlobalModal from "@/components/shared/GlobalModal";
-import { useDeleteProductMutation, useGetFilteredProductsQuery, useGetProductsQuery } from "@/redux/api/features/product/productApi";
+import { useDeleteProductMutation, useGetCategoryQuery, useGetFilteredProductsQuery, useGetProductsQuery, useGetSpecialCategoryQuery } from "@/redux/api/features/product/productApi";
 import { useEffect, useState } from "react";
 import { GoPlus } from "react-icons/go";
 import { TProduct } from './../../../../../types';
@@ -12,17 +12,40 @@ import ProductDetails from "@/components/dashboard/products/ProductDetails";
 import { QuestionCircleOutlined } from '@ant-design/icons';
 import { buildQueryString } from "@/utils/utils";
 import FilterChips from "@/components/shared/FilterChips";
+import { useCategoriesStore } from "@/zustand/useCategoriesStore";
 
 const page = () => {
     const [deleteProduct, { isLoading: isDeleting }] = useDeleteProductMutation();
     const [isAddProductModalOpen, setIsAddProductModalOpen] = useState(false);
     const [isViewDetailsModalOpen, setIsViewDetailsModalOpen] = useState(false);
 
+    const { data: categories } = useGetCategoryQuery({})
+    const { data: specialCategories } = useGetSpecialCategoryQuery({})
+
     const [record, setRecord] = useState<TProduct | null>(null);
     const [paginationProps, setPaginationProps] = useState({ page: 0, size: 10 });
     const [tableKey, setTableKey] = useState(0);
     const [searchText, setSearchText] = useState<Record<string, string>>({});
     const [searchParams, setSearchParams] = useState('');
+    const { setCategories, setSpecialCategories } = useCategoriesStore();
+
+    useEffect(() => {
+        const categoriesData = categories?.replyMessage || [];
+        const specialCategoriesData = specialCategories?.replyMessage || [];
+
+        const categoriesOptions = categoriesData?.map((category: any) => ({
+            label: category.name,
+            value: category.name,
+        }));
+
+        const specialCategoriesOptions = specialCategoriesData?.map((category: any) => ({
+            label: category.name,
+            value: category.name,
+        }));
+
+        setCategories(categoriesOptions);
+        setSpecialCategories(specialCategoriesOptions);
+    }, [categories, specialCategories])
 
     useEffect(() => {
         const handler = setTimeout(() => {

@@ -18,6 +18,8 @@ interface CartState {
     getCartTotal: () => number
     addItem: (item: CartItem) => void
     Decrement: (id: string | number, size: string) => void
+    isDrawerOpen?: boolean
+    setIsDrawerOpen: (isDrawerOpen: boolean) => void
 }
 
 export const useCartStore = create<CartState>((set, get) => ({
@@ -47,6 +49,7 @@ export const useCartStore = create<CartState>((set, get) => ({
 
     getCartCount: () => get().cartItems.reduce((acc, item) => acc + item.quantity, 0),
     getCartTotal: () => get().cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0),
+    setIsDrawerOpen: (isDrawerOpen: boolean) => set({ isDrawerOpen }),
 
     addItem: (newItem: CartItem) => {
         const { cartItems } = get();

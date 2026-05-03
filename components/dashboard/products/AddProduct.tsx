@@ -8,6 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { message, Spin, Switch } from "antd"
 import { useEffect, useState } from "react"
 import { LoadingOutlined } from '@ant-design/icons';
+import { useCategoriesStore } from "@/zustand/useCategoriesStore"
+import FormSelect from "@/components/Form/FormSelect"
 
 type props = {
     showModal: () => void;
@@ -46,6 +48,8 @@ const AddProduct = ({ showModal, record }: props) => {
 
     const [addProduct, { isLoading }] = useAddProductMutation();
     const [updateProduct, { isLoading: isProductUpdating }] = useUpdateProductMutation();
+
+    const { categories, specialCategories } = useCategoriesStore();
 
     const handleSizeClick = (clickedSize: string) => {
         setSizes((prev) =>
@@ -155,18 +159,27 @@ const AddProduct = ({ showModal, record }: props) => {
                                     />
                                 </div>
 
-                                <FormInput
-                                    type="text"
-                                    label="Product Code"
-                                    name="code"
-                                    placeholder="TSHIRT-001"
-                                />
+                                <div className="col-span-2">
+                                    <FormInput
+                                        type="text"
+                                        label="Product Code"
+                                        name="code"
+                                        placeholder="TSHIRT-001"
+                                    />
+                                </div>
 
-                                <FormInput
-                                    type="text"
+                                <FormSelect
                                     label="Category"
                                     name="category"
-                                    placeholder="Clothing"
+                                    placeholder="Select a category"
+                                    options={categories as any}
+                                />
+
+                                <FormSelect
+                                    label="Special Category"
+                                    name="specialCategory"
+                                    placeholder="Select a special category"
+                                    options={specialCategories as any}
                                 />
 
                                 <div className="col-span-2">

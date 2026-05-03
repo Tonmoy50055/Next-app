@@ -1,4 +1,3 @@
-import React from 'react'
 import Sidebar from './sidebar/sidebar'
 import { Murecho, Satisfy } from 'next/font/google'
 import { RTKProviders } from '@/providers/rtk_providers'

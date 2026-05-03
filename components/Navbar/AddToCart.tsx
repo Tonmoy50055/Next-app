@@ -13,18 +13,17 @@ const navActionItemClass = "text-gray-900 text-xl group-hover:text-primary trans
 
 const AddToCart = () => {
     const router = useRouter();
-    const [open, setOpen] = useState(false)
 
-    const { cartItems, removeItem, clearCart, addItem, getCartCount, getCartTotal, Decrement } = useCartStore()
+    const { cartItems, removeItem, clearCart, addItem, getCartCount, getCartTotal, Decrement, isDrawerOpen, setIsDrawerOpen } = useCartStore()
 
     const count = getCartCount()
     const total = getCartTotal()
 
-    const showDrawer = () => setOpen(true)
-    const onClose = () => setOpen(false)
+    const showDrawer = () => setIsDrawerOpen(true)
+    const onClose = () => setIsDrawerOpen(false)
 
     const handleCheckoutClick = () => {
-        setOpen(false)
+        setIsDrawerOpen(false)
         router.push('/checkout')
     }
 
@@ -42,7 +41,7 @@ const AddToCart = () => {
             <Drawer
                 title={<span className="text-xl font-bold">Shopping Cart</span>}
                 onClose={onClose}
-                open={open}
+                open={isDrawerOpen}
                 width={500}
                 extra={
                     cartItems.length > 0 && (

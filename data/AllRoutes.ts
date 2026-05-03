@@ -8,9 +8,6 @@ import {
 } from 'react-icons/md'
 import { PiPlugsConnectedFill } from 'react-icons/pi'
 
-import TourDropDown from '@/components/Navbar/TourDropDown'
-import VisaDropDown from '../components/Navbar/VisaDropDown'
-import AboutUsDropDown from '@/components/Navbar/AboutUsDropDown'
 import { FaUsers } from 'react-icons/fa6'
 
 export const AllRoutes = [
@@ -21,21 +18,6 @@ export const AllRoutes = [
   {
     path: '/air-ticket',
     title: 'Air Ticket',
-  },
-  {
-    path: '/tour',
-    title: 'Tour Packages',
-    dropDown: TourDropDown,
-  },
-  {
-    path: '/visa-guide',
-    title: 'Visa-Guide',
-    dropDown: VisaDropDown,
-  },
-  {
-    path: '/about-us',
-    title: 'About Us',
-    dropDown: AboutUsDropDown,
   },
 ]
 
