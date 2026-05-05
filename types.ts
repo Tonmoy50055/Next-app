@@ -24,3 +24,27 @@ export interface TProduct {
   inStock: boolean;
   isNew: boolean;
 }
+
+
+
+
+interface orderProduct{
+  id: string,
+  name: string,
+  size: string,
+  price: string,
+  quantity:string,
+
+}
+export interface pendingOrder{
+  id: string,
+  createdDate: string,
+  full_name: string,
+  products: orderProduct[],
+  orderStatus: string,
+  address: string,
+  phone: string,
+  total:number
+
+
+}

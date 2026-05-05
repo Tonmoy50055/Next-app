@@ -25,7 +25,11 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const roles = decoded?.roles || []
 
   const hasRole = roles?.length > 0
-  const role = roles[0]
+  const role = roles.includes("ADMIN")
+    ? "admin"
+    : roles.includes("AGENT") 
+      ? 'agent'
+      :null
 
   return (
     <html lang='en' suppressHydrationWarning data-scroll-behavior="smooth">

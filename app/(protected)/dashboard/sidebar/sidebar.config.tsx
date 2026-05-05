@@ -3,7 +3,15 @@ import { GiClothes } from "react-icons/gi"
 import { MdOutlineInventory2 } from 'react-icons/md'
 import { BiCategory } from "react-icons/bi"
 import { TbCategory2 } from "react-icons/tb"
-
+import {  Briefcase} from 'lucide-react'
+import {
+  CompassOutlined,
+  GlobalOutlined,
+  HeartOutlined,
+  SettingOutlined,
+  TeamOutlined,
+  BarChartOutlined,
+} from '@ant-design/icons'
 export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
   ADMIN: {
     theme: {
@@ -38,27 +46,46 @@ export const SIDEBAR_CONFIG: Record<string, RoleSidebarConfig> = {
     ],
   },
 
-  // agent: {
-  //   theme: {
-  //     primary: '#0ea5e9', // Sky blue
-  //     background: '#1882ff', // blue
-  //     selectedBg: 'rgba(14,165,233,0.18)',
-  //     hoverBg: 'rgba(255,255,255,0.06)',
-  //     border: 'rgba(14,165,233,0.25)',
-  //     footerBg: 'rgba(255,255,255,0.04)',
-  //   },
-  //   branding: {
-  //     label: 'AGENT PANEL',
-  //     logo: <Briefcase size={22} className='text-sky-400' />,
-  //   },
-  //   menu: [
-  //     { key: 'leads', icon: <TeamOutlined />, label: 'Leads' },
-  //     { key: 'packages', icon: <CompassOutlined />, label: 'Packages' },
-  //     { key: 'bookings', icon: <GlobalOutlined />, label: 'Bookings' },
-  //     { type: 'divider' },
-  //     { key: 'settings', icon: <SettingOutlined />, label: 'Settings' },
-  //   ],
-  // },
+  agent: {
+    // theme: {
+    //   primary: '#0ea5e9', // Sky blue
+    //   background: '#1882ff', // blue
+    //   selectedBg: 'rgba(14,165,233,0.18)',
+    //   hoverBg: 'rgba(255,255,255,0.06)',
+    //   border: 'rgba(14,165,233,0.25)',
+    //   footerBg: 'rgba(255,255,255,0.04)',
+    // },
+    theme: {
+      primary: '#ffffff',
+      background: '#E75480',
+      selectedBg: '#C73A66',
+      hoverBg: 'rgba(255,255,255,0.06)',
+      border: '#ffffff',
+      footerBg: 'rgba(255,255,255,0.04)',
+    },
+
+    branding: {
+      label: 'AGENT PANEL',
+      logo: <Briefcase size={22} className='text-gray-400' />,
+    },
+    menu: [
+      { key:"orders", icon:<TeamOutlined/>, label:"Orders",
+        children: [
+          { key: 'pending', icon: <TeamOutlined />, label: 'Pending orders' },
+          { key: 'confirm', icon: <CompassOutlined />, label: 'Confirm orders' },
+          { key: 'deliver', icon: <GlobalOutlined />, label: 'Deliver orders' },
+          { key: 'cancel', icon: <GlobalOutlined />, label: 'Canceled orders' },
+
+          // { type: 'divider' },
+        ]
+
+       },
+         
+      { key: 'settings', icon: <SettingOutlined />, label: 'Settings' },
+
+ 
+    ],
+  },
 
   // traveler: {
   //   theme: {
